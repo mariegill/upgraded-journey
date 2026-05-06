@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Growth &amp; Leadership Workbook – LeadershipWithMG</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ── BASE ─────────────────────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: #1a1a2e;
+  background: #f5f5f2;
+  line-height: 1.5;
+}
+
+/* ── PRINT SETUP ──────────────────────────────────────────────── */
+@page {
+  size: A4;
+  margin: 12mm 16mm 14mm 16mm;
+}
+@media print {
+  body { background: white; font-size: 9pt; }
+  .no-print { display: none !important; }
+  .page-wrap { box-shadow: none; margin: 0; border-radius: 0; }
+  a { color: inherit; text-decoration: none; }
+}
+
+/* ── PRINT BAR ────────────────────────────────────────────────── */
+.print-bar {
+  position: fixed; top:0; left:0; right:0; z-index:999;
+  background: #1e1b4b; padding: 10px 24px;
+  display: flex; align-items:center; justify-content:space-between;
+  gap: 12px;
+}
+.print-bar p { color:rgba(255,255,255,0.75); font-size:12px; }
+.print-btn {
+  background: #f59e0b; color: #1a1a2e; border:none;
+  padding: 9px 26px; border-radius: 50px;
+  font-family:'DM Sans',sans-serif; font-weight:700; font-size:13px;
+  cursor:pointer; white-space:nowrap;
+}
+body { padding-top: 50px; }
+@media print { .print-bar { display:none; } body { padding-top:0; } }
+
+/* ── PAGE WRAPPER ─────────────────────────────────────────────── */
+.page-wrap {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 6mm auto;
+  background: white;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.12);
+  border-radius: 4px;
+  padding: 14mm 16mm 14mm 16mm;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  page-break-after: always;
+  break-after: page;
+}
+.page-wrap:last-child { page-break-after: auto; }
+
+/* ── SECTION HEADER BANNER ────────────────────────────────────── */
+.banner {
+  border-radius: 10px;
+  padding: 16px 22px 14px;
+  color: white;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.banner-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.3;
+}
+.banner-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 52pt;
+  color: rgba(255,255,255,0.1);
+  position: absolute;
+  right: 14px; top: 6px;
+  font-weight: 900;
+  line-height: 1;
+}
+.banner h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21pt;
+  line-height: 1.1;
+  position: relative; z-index:1;
+}
+.banner .sub {
+  font-size: 8.5pt;
+  margin-top: 6px;
+  opacity: 0.88;
+  line-height: 1.55;
+  max-width: 480px;
+  position: relative; z-index:1;
+}
+
+/* ── WRITING LINES ────────────────────────────────────────────── */
+.lines-block { flex: 1; display: flex; flex-direction: column; }
+.writing-line {
+  border-bottom: 1px solid #d4d4e8;
+  height: 26px;
+  flex-shrink: 0;
+}
+.writing-line-wide {
+  border-bottom: 1px solid #d4d4e8;
+  height: 30px;
+  flex-shrink: 0;
+}
+.writing-line-narrow {
+  border-bottom: 1px solid #d4d4e8;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+/* Ruled background feel */
+.ruled-area {
+  flex: 1;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 25px,
+    #d4d4e8 25px,
+    #d4d4e8 26px
+  );
+  background-position: 0 25px;
+  min-height: 40px;
+}
+
+/* ── PROMPT LABEL ─────────────────────────────────────────────── */
+.prompt {
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.prompt-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.prompt-line {
+  flex: 1;
+  height: 1px;
+  opacity: 0.3;
+}
+
+/* ── QUESTION CARD (inline) ───────────────────────────────────── */
+.q-block {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+.q-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 17pt;
+  font-weight: 900;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 36px;
+  padding-top: 2px;
+}
+.q-content { flex: 1; }
+.q-text {
+  font-weight: 600;
+  font-size: 9.5pt;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+/* ── NUMBERED STEP ────────────────────────────────────────────── */
+.step-block {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+.step-badge {
+  width: 26px; height: 26px;
+  border-radius: 7px;
+  color: white;
+  font-weight: 700;
+  font-size: 11pt;
+  display: flex; align-items:center; justify-content:center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.step-content { flex:1; }
+.step-title { font-weight: 700; font-size: 9.5pt; margin-bottom: 3px; }
+.step-desc { font-size: 8.5pt; color: #555; line-height: 1.55; }
+
+/* ── PILL GRID ────────────────────────────────────────────────── */
+.pill-grid { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+.pill {
+  border: 1.5px solid;
+  border-radius: 50px;
+  padding: 3px 10px;
+  font-size: 7.5pt;
+  font-weight: 500;
+}
+
+/* ── ACCENT BOX ───────────────────────────────────────────────── */
+.accent-box {
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+/* ── QUOTE BLOCK ──────────────────────────────────────────────── */
+.quote-block {
+  background: linear-gradient(135deg, #1e1b4b, #312e81);
+  border-radius: 10px;
+  padding: 18px 20px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-bottom: 10px;
+}
+.quote-block::before {
+  content: '"';
+  position: absolute;
+  top: -14px; left: 12px;
+  font-family: 'Playfair Display', serif;
+  font-size: 70pt;
+  color: rgba(255,255,255,0.07);
+  line-height: 1;
+}
+.quote-block p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 9.5pt;
+  line-height: 1.7;
+  position: relative; z-index:1;
+}
+.quote-block .attr {
+  font-size: 7.5pt;
+  color: #a5b4fc;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-top: 8px;
+  position: relative; z-index:1;
+}
+
+/* ── TWO COLUMN ───────────────────────────────────────────────── */
+.col-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.col-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+/* ── SMALL FILL BOX ───────────────────────────────────────────── */
+.fill-line {
+  border-bottom: 1.5px solid;
+  display: inline-block;
+  min-width: 120px;
+}
+
+/* ── PAGE FOOTER ──────────────────────────────────────────────── */
+.pg-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #eee;
+  font-size: 7pt;
+  color: #bbb;
+  letter-spacing: 0.04em;
+  display: flex;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+/* ── HABIT GRID ───────────────────────────────────────────────── */
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+  margin-top: 5px;
+}
+.day-cell {
+  border: 1px solid #e0e0ee;
+  border-radius: 3px;
+  aspect-ratio: 1;
+  display: flex; align-items:center; justify-content:center;
+  font-size: 6.5pt;
+  color: #bbb;
+}
+.day-cell.wk { border-left: 2px solid #c0c0d8; }
+
+/* ── INLINE SCORE ROW ─────────────────────────────────────────── */
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: white;
+  border-radius: 7px;
+  border: 1.5px solid #ebebf8;
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+.score-label { font-size: 8.5pt; font-weight: 600; flex: 1; }
+.score-box {
+  width: 34px; height: 22px;
+  border: 1.5px solid #d0d0ee;
+  border-radius: 4px;
+  display: flex; align-items:center; justify-content:center;
+  font-size: 7pt; color: #bbb;
+}
+
+/* ── MOMENTUM CIRCLES ─────────────────────────────────────────── */
+.momentum-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+  flex-shrink: 0;
+}
+.momentum-label { font-size: 8pt; font-weight: 600; color: #555; width: 46px; }
+.momentum-circle {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #d0d0e8;
+  display: flex; align-items:center; justify-content:center;
+  font-size: 6.5pt; color: #ccc;
+}
+
+/* ── CHECKLIST ────────────────────────────────────────────────── */
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid #f0f0f8;
+  flex-shrink: 0;
+}
+.check-box {
+  width: 15px; height: 15px;
+  border: 1.5px solid;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* ── SIGNATURE ────────────────────────────────────────────────── */
+.sig-wrap {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border-radius: 10px;
+  padding: 16px 20px;
+  text-align: center;
+  flex-shrink: 0;
+  margin-top: 10px;
+}
+.sig-line-el {
+  border-bottom: 2px solid #d97706;
+  max-width: 220px;
+  height: 30px;
+  margin: 10px auto 0;
+}
+.sig-note { font-size: 7.5pt; color: #b45309; margin-top: 5px; letter-spacing: 0.05em; }
+
+/* ── SVG WHEEL ────────────────────────────────────────────────── */
+.wheel-center { display: flex; justify-content: center; flex-shrink: 0; }
+
+</style>
+</head>
+<body>
+
+<!-- PRINT BAR -->
+<div class="print-bar no-print">
+  <p>🖨️ &nbsp;<strong style="color:white;">LeadershipWithMG — Printable Workbook</strong> &nbsp;·&nbsp; Print on A4, colour, enable "Print backgrounds", best double-sided</p>
+  <button class="print-btn" onclick="window.print()">🖨️ &nbsp;Print / Save as PDF</button>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 1 — COVER
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap" style="justify-content:space-between; align-items:stretch;">
+
+  <!-- Hero -->
+  <div style="background:linear-gradient(150deg,#1e1b4b,#312e81,#1e3a5f); border-radius:14px; padding:44px 32px 38px; text-align:center; color:white; position:relative; overflow:hidden;">
+    <div style="position:absolute;width:200px;height:200px;border-radius:50%;background:#6366f1;opacity:0.25;filter:blur(60px);top:-70px;left:-50px;"></div>
+    <div style="position:absolute;width:160px;height:160px;border-radius:50%;background:#38bdf8;opacity:0.2;filter:blur(50px);bottom:-50px;right:-40px;"></div>
+    <div style="font-size:34pt;margin-bottom:14px;position:relative;z-index:1;">🌟</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:30pt;line-height:1.1;color:white;position:relative;z-index:1;">Growth &amp; Leadership<br>Workbook</h1>
+    <div style="width:44px;height:3px;background:linear-gradient(to right,#f59e0b,#fb7185);border-radius:2px;margin:16px auto;position:relative;z-index:1;"></div>
+    <p style="font-size:10pt;color:rgba(255,255,255,0.82);line-height:1.7;max-width:360px;margin:0 auto;position:relative;z-index:1;">A personal coaching workbook to help you gain clarity, release what holds you back, and build a life that is truly yours.</p>
+    <div style="margin-top:20px;font-size:8pt;color:#a5b4fc;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;position:relative;z-index:1;">™ LeadershipWithMG</div>
+  </div>
+
+  <!-- Personal details -->
+  <div style="background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:12px;padding:22px 26px;margin-top:16px;">
+    <div style="font-family:'Playfair Display',serif;font-size:13pt;font-weight:700;color:#92400e;margin-bottom:14px;">This workbook belongs to</div>
+    <div class="col-2" style="gap:18px;">
+      <div>
+        <div style="font-size:7.5pt;font-weight:700;color:#b45309;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;">Name</div>
+        <div style="border-bottom:2px solid #d97706;height:24px;"></div>
+      </div>
+      <div>
+        <div style="font-size:7.5pt;font-weight:700;color:#b45309;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;">Date Started</div>
+        <div style="border-bottom:2px solid #d97706;height:24px;"></div>
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <div style="font-size:7.5pt;font-weight:700;color:#b45309;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;">My intention for this workbook</div>
+      <div class="writing-line"></div>
+      <div class="writing-line"></div>
+      <div class="writing-line"></div>
+    </div>
+  </div>
+
+  <!-- Journey map -->
+  <div style="margin-top:16px;">
+    <div style="font-family:'Playfair Display',serif;font-size:11pt;font-weight:700;color:#1e1b4b;margin-bottom:10px;">Your 19-Section Journey</div>
+    <div class="col-3" style="gap:5px;">
+      <div style="padding:6px 10px;background:#6366f112;border-radius:7px;border-left:3px solid #6366f1;font-size:7.5pt;font-weight:600;">01 Welcome</div>
+      <div style="padding:6px 10px;background:#7c3aed12;border-radius:7px;border-left:3px solid #7c3aed;font-size:7.5pt;font-weight:600;">02 Who Am I</div>
+      <div style="padding:6px 10px;background:#4338ca12;border-radius:7px;border-left:3px solid #4338ca;font-size:7.5pt;font-weight:600;">03 My Values</div>
+      <div style="padding:6px 10px;background:#10b98112;border-radius:7px;border-left:3px solid #10b981;font-size:7.5pt;font-weight:600;">04 My Strengths</div>
+      <div style="padding:6px 10px;background:#f59e0b12;border-radius:7px;border-left:3px solid #f59e0b;font-size:7.5pt;font-weight:600;">05 Energy Audit</div>
+      <div style="padding:6px 10px;background:#312e8112;border-radius:7px;border-left:3px solid #312e81;font-size:7.5pt;font-weight:600;">06 Questions</div>
+      <div style="padding:6px 10px;background:#FF6B6B12;border-radius:7px;border-left:3px solid #FF6B6B;font-size:7.5pt;font-weight:600;">07 Wheel of Life</div>
+      <div style="padding:6px 10px;background:#A855F712;border-radius:7px;border-left:3px solid #A855F7;font-size:7.5pt;font-weight:600;">08 Evaluation</div>
+      <div style="padding:6px 10px;background:#be185d12;border-radius:7px;border-left:3px solid #be185d;font-size:7.5pt;font-weight:600;">09 Limiting Beliefs</div>
+      <div style="padding:6px 10px;background:#dc262612;border-radius:7px;border-left:3px solid #dc2626;font-size:7.5pt;font-weight:600;">10 Fear Audit</div>
+      <div style="padding:6px 10px;background:#0369a112;border-radius:7px;border-left:3px solid #0369a1;font-size:7.5pt;font-weight:600;">11 The 5 Whys</div>
+      <div style="padding:6px 10px;background:#9333ea12;border-radius:7px;border-left:3px solid #9333ea;font-size:7.5pt;font-weight:600;">12 Letter to Past Self</div>
+      <div style="padding:6px 10px;background:#7c3aed12;border-radius:7px;border-left:3px solid #7c3aed;font-size:7.5pt;font-weight:600;">13 Future Self Letter</div>
+      <div style="padding:6px 10px;background:#d9770612;border-radius:7px;border-left:3px solid #d97706;font-size:7.5pt;font-weight:600;">14 My Commitments</div>
+      <div style="padding:6px 10px;background:#0f4c7512;border-radius:7px;border-left:3px solid #0f4c75;font-size:7.5pt;font-weight:600;">15 Mission Statement</div>
+      <div style="padding:6px 10px;background:#1b6ca812;border-radius:7px;border-left:3px solid #1b6ca8;font-size:7.5pt;font-weight:600;">16 My Strategy</div>
+      <div style="padding:6px 10px;background:#15803d12;border-radius:7px;border-left:3px solid #15803d;font-size:7.5pt;font-weight:600;">17 30/60/90 Check-In</div>
+      <div style="padding:6px 10px;background:#c2410c12;border-radius:7px;border-left:3px solid #c2410c;font-size:7.5pt;font-weight:600;">18 Celebrate Wins</div>
+      <div style="padding:6px 10px;background:#1e1b4b12;border-radius:7px;border-left:3px solid #1e1b4b;font-size:7.5pt;font-weight:600;">19 Summary Dashboard</div>
+    </div>
+  </div>
+
+  <div class="pg-footer"><span>Cover</span><span>™ LeadershipWithMG — Growth &amp; Leadership Workbook — All Rights Reserved</span></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 2 — MY VALUES (part 1)
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(135deg,#4338ca,#7c3aed);">
+    <div class="banner-blob" style="width:180px;height:180px;background:#818cf8;top:-60px;right:-40px;"></div>
+    <div class="banner-num">02</div>
+    <h1>My Core Values</h1>
+    <p class="sub">Your values are your internal compass. When your goals align with your values, motivation becomes natural. When they don't, life feels like a grind.</p>
+  </div>
+
+  <div class="accent-box" style="background:#f5f3ff;border-left:4px solid #7c3aed;">
+    <div style="font-size:8.5pt;font-weight:700;color:#4338ca;margin-bottom:5px;">Step 1 — Circle Your Values</div>
+    <p style="font-size:8pt;color:#555;line-height:1.55;margin-bottom:8px;">From the list below, circle the values that resonate most with who you are — or who you want to become. Don't overthink it. Go with your gut. Aim for 10–15 to start.</p>
+    <div class="pill-grid">
+      <span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Authenticity</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Achievement</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Adventure</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Balance</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Belonging</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Compassion</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Courage</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Creativity</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Curiosity</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Discipline</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Empathy</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Excellence</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Fairness</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Faith</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Family</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Freedom</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Friendship</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Generosity</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Growth</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Health</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Honesty</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Humility</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Impact</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Independence</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Integrity</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Joy</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Justice</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Kindness</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Leadership</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Learning</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Love</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Loyalty</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Mindfulness</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Passion</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Patience</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Perseverance</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Purpose</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Respect</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Resilience</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Security</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Service</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Simplicity</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Spirituality</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Trust</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Vulnerability</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Wisdom</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Wealth</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Well-being</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Connection</span><span class="pill" style="border-color:#c4b5fd;color:#4338ca;">Contribution</span>
+    </div>
+    <div style="font-size:8pt;color:#888;margin-top:6px;">Other values: <span style="border-bottom:1px solid #ccc;display:inline-block;width:180px;">&nbsp;</span></div>
+  </div>
+
+  <div style="font-size:8.5pt;font-weight:700;color:#4338ca;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;margin-top:4px;">Step 2 — My Top 5 Values &amp; Why They Matter to Me</div>
+
+  <!-- 5 value blocks -->
+  <div style="display:flex;flex-direction:column;gap:8px;flex:1;">
+    <div style="display:flex;gap:10px;align-items:flex-start;background:#faf5ff;border-radius:8px;padding:10px 12px;">
+      <div style="width:24px;height:24px;background:#7c3aed;border-radius:6px;color:white;font-weight:700;font-size:10pt;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>
+      <div style="flex:1;">
+        <div style="font-size:7.5pt;font-weight:700;color:#7c3aed;margin-bottom:4px;">VALUE</div>
+        <div style="border-bottom:1.5px solid #c4b5fd;height:20px;margin-bottom:5px;"></div>
+        <div style="font-size:7.5pt;font-weight:700;color:#888;margin-bottom:4px;">WHY IT MATTERS</div>
+        <div class="writing-line-narrow"></div>
+        <div class="writing-line-narrow"></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:flex-start;background:#faf5ff;border-radius:8px;padding:10px 12px;">
+      <div style="width:24px;height:24px;background:#7c3aed;border-radius:6px;color:white;font-weight:700;font-size:10pt;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>
+      <div style="flex:1;">
+        <div style="font-size:7.5pt;font-weight:700;color:#7c3aed;margin-bottom:4px;">VALUE</div>
+        <div style="border-bottom:1.5px solid #c4b5fd;height:20px;margin-bottom:5px;"></div>
+        <div style="font-size:7.5pt;font-weight:700;color:#888;margin-bottom:4px;">WHY IT MATTERS</div>
+        <div class="writing-line-narrow"></div>
+        <div class="writing-line-narrow"></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:flex-start;background:#faf5ff;border-radius:8px;padding:10px 12px;">
+      <div style="width:24px;height:24px;background:#7c3aed;border-radius:6px;color:white;font-weight:700;font-size:10pt;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>
+      <div style="flex:1;">
+        <div style="font-size:7.5pt;font-weight:700;color:#7c3aed;margin-bottom:4px;">VALUE</div>
+        <div style="border-bottom:1.5px solid #c4b5fd;height:20px;margin-bottom:5px;"></div>
+        <div style="font-size:7.5pt;font-weight:700;color:#888;margin-bottom:4px;">WHY IT MATTERS</div>
+        <div class="writing-line-narrow"></div>
+        <div class="writing-line-narrow"></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:flex-start;background:#faf5ff;border-radius:8px;padding:10px 12px;">
+      <div style="width:24px;height:24px;background:#7c3aed;border-radius:6px;color:white;font-weight:700;font-size:10pt;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>
+      <div style="flex:1;">
+        <div style="font-size:7.5pt;font-weight:700;color:#7c3aed;margin-bottom:4px;">VALUE</div>
+        <div style="border-bottom:1.5px solid #c4b5fd;height:20px;margin-bottom:5px;"></div>
+        <div style="font-size:7.5pt;font-weight:700;color:#888;margin-bottom:4px;">WHY IT MATTERS</div>
+        <div class="writing-line-narrow"></div>
+        <div class="writing-line-narrow"></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:flex-start;background:#faf5ff;border-radius:8px;padding:10px 12px;">
+      <div style="width:24px;height:24px;background:#7c3aed;border-radius:6px;color:white;font-weight:700;font-size:10pt;display:flex;align-items:center;justify-content:center;flex-shrink:0;">5</div>
+      <div style="flex:1;">
+        <div style="font-size:7.5pt;font-weight:700;color:#7c3aed;margin-bottom:4px;">VALUE</div>
+        <div style="border-bottom:1.5px solid #c4b5fd;height:20px;margin-bottom:5px;"></div>
+        <div style="font-size:7.5pt;font-weight:700;color:#888;margin-bottom:4px;">WHY IT MATTERS</div>
+        <div class="writing-line-narrow"></div>
+        <div class="writing-line-narrow"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-footer"><span>Section 02 — My Core Values</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- PAGE 3 — VALUES reflection -->
+<div class="page-wrap">
+  <div style="font-family:'Playfair Display',serif;font-size:14pt;font-weight:700;color:#4338ca;margin-bottom:12px;">02 &nbsp;My Core Values — Reflection</div>
+
+  <div class="prompt" style="color:#7c3aed;"><div class="prompt-dot" style="background:#7c3aed;"></div>Step 3 — Where are the gaps? How well does your current life honour your top 5 values?<div class="prompt-line" style="background:#7c3aed;"></div></div>
+  <div class="ruled-area" style="min-height:100px;margin-bottom:14px;"></div>
+
+  <div class="prompt" style="color:#7c3aed;"><div class="prompt-dot" style="background:#7c3aed;"></div>Which value are you most out of alignment with right now — and why?<div class="prompt-line" style="background:#7c3aed;"></div></div>
+  <div class="ruled-area" style="min-height:80px;margin-bottom:14px;"></div>
+
+  <div class="prompt" style="color:#7c3aed;"><div class="prompt-dot" style="background:#7c3aed;"></div>What one action would bring your daily life into better alignment with your values?<div class="prompt-line" style="background:#7c3aed;"></div></div>
+  <div class="ruled-area" style="flex:1;"></div>
+
+  <div class="pg-footer"><span>Section 02 — My Core Values (continued)</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 4 — MY STRENGTHS
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(135deg,#065f46,#059669);">
+    <div class="banner-blob" style="width:180px;height:180px;background:#34d399;top:-60px;left:-50px;"></div>
+    <div class="banner-num">03</div>
+    <h1>My Strengths Inventory</h1>
+    <p class="sub">You already have everything you need to begin. This exercise helps you see and name the assets, talents, and qualities you bring to every challenge.</p>
+  </div>
+
+  <div class="prompt" style="color:#059669;"><div class="prompt-dot" style="background:#059669;"></div>Natural Strengths — what comes easily to you that others find hard?<div class="prompt-line" style="background:#059669;"></div></div>
+  <div class="ruled-area" style="min-height:80px;margin-bottom:12px;"></div>
+
+  <div class="prompt" style="color:#059669;"><div class="prompt-dot" style="background:#059669;"></div>Underused Strengths — what do you have that you're not fully expressing?<div class="prompt-line" style="background:#059669;"></div></div>
+  <div class="ruled-area" style="min-height:70px;margin-bottom:12px;"></div>
+
+  <div style="font-size:8.5pt;font-weight:700;color:#065f46;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;">Peak Moments — when I was at my best</div>
+  <div style="display:flex;flex-direction:column;gap:8px;flex:1;">
+    <div style="background:#f0fdf4;border-radius:8px;padding:10px 12px;flex:1;">
+      <div style="font-size:7.5pt;font-weight:700;color:#059669;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px;">Moment 1 — What happened &amp; what strengths did it reveal?</div>
+      <div class="ruled-area" style="min-height:56px;"></div>
+    </div>
+    <div style="background:#f0fdf4;border-radius:8px;padding:10px 12px;flex:1;">
+      <div style="font-size:7.5pt;font-weight:700;color:#059669;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px;">Moment 2 — What happened &amp; what strengths did it reveal?</div>
+      <div class="ruled-area" style="min-height:56px;"></div>
+    </div>
+    <div style="background:#f0fdf4;border-radius:8px;padding:10px 12px;flex:1;">
+      <div style="font-size:7.5pt;font-weight:700;color:#059669;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px;">Moment 3 — What happened &amp; what strengths did it reveal?</div>
+      <div class="ruled-area" style="min-height:56px;"></div>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#065f46,#059669);border-radius:8px;padding:12px 14px;margin-top:10px;flex-shrink:0;">
+    <div style="font-size:8pt;font-weight:700;color:rgba(255,255,255,0.8);margin-bottom:5px;">My Strengths Summary — "I bring value through my ability to…"</div>
+    <div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:22px;margin-bottom:4px;"></div>
+    <div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:22px;"></div>
+  </div>
+
+  <div class="pg-footer"><span>Section 03 — My Strengths Inventory</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 5 — EMPOWERING QUESTIONS (part 1)
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(135deg,#1e1b4b,#312e81);">
+    <div class="banner-blob" style="width:160px;height:160px;background:#6366f1;top:-50px;right:-30px;"></div>
+    <div class="banner-num">04</div>
+    <h1>Empowering Questions</h1>
+    <p class="sub">There are no right answers. The most powerful insights often come from the questions we have never asked ourselves before. Take your time.</p>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px;flex:1;">
+    <div class="q-block">
+      <div class="q-num" style="color:#FF6B6B;">Q1</div>
+      <div class="q-content">
+        <div class="q-text">What story are you telling yourself about yourself?</div>
+        <div class="ruled-area" style="min-height:64px;"></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-num" style="color:#4ECDC4;">Q2</div>
+      <div class="q-content">
+        <div class="q-text">What do you want to change in the world?</div>
+        <div class="ruled-area" style="min-height:64px;"></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-num" style="color:#A855F7;">Q3</div>
+      <div class="q-content">
+        <div class="q-text">What is most important to you in life?</div>
+        <div class="ruled-area" style="min-height:64px;"></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-num" style="color:#f59e0b;">Q4</div>
+      <div class="q-content">
+        <div class="q-text">What are your biggest strengths?</div>
+        <div class="ruled-area" style="min-height:64px;"></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-num" style="color:#FB7185;">Q5</div>
+      <div class="q-content">
+        <div class="q-text">What do you fear most in life?</div>
+        <div class="ruled-area" style="min-height:64px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-footer"><span>Section 04 — Empowering Questions (1–5)</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- PAGE 6 — EMPOWERING QUESTIONS part 2 -->
+<div class="page-wrap">
+  <div style="font-family:'Playfair Display',serif;font-size:14pt;font-weight:700;color:#312e81;margin-bottom:12px;">04 &nbsp;Empowering Questions (continued)</div>
+
+  <div style="display:flex;flex-direction:column;gap:10px;flex:1;">
+    <div class="q-block">
+      <div class="q-num" style="color:#10b981;">Q6</div>
+      <div class="q-content">
+        <div class="q-text">What do you feel grateful for?</div>
+        <div class="ruled-area" style="min-height:64px;"></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-num" style="color:#6366f1;">Q7</div>
+      <div class="q-content">
+        <div class="q-text">What do you love about life?</div>
+        <div class="ruled-area" style="min-height:64px;"></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-num" style="color:#f59e0b;">Q8</div>
+      <div class="q-content">
+        <div class="q-text">Who inspires you the most, and why?</div>
+        <div class="ruled-area" style="min-height:64px;"></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-num" style="color:#ec4899;">Q9</div>
+      <div class="q-content">
+        <div class="q-text">What is your purpose?</div>
+        <div class="ruled-area" style="min-height:64px;"></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-num" style="color:#14b8a6;">Q10</div>
+      <div class="q-content">
+        <div class="q-text">What energizes you?</div>
+        <div class="ruled-area" style="min-height:64px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-footer"><span>Section 04 — Empowering Questions (6–10)</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 7 — WHEEL OF LIFE
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(135deg,#065f46,#047857);">
+    <div class="banner-blob" style="width:180px;height:180px;background:#34d399;top:-60px;right:-40px;"></div>
+    <div class="banner-num">05</div>
+    <h1>Wheel of Life</h1>
+    <p class="sub">Rate each area 1–10. Shade each spoke from the centre outward based on your score, then connect your marks to reveal your unique "spider web" shape.</p>
+  </div>
+
+  <div class="col-2" style="gap:16px;align-items:start;flex:1;">
+    <div>
+      <!-- SVG Wheel -->
+      <div class="wheel-center">
+        <svg viewBox="0 0 320 320" width="280" height="280">
+          <circle cx="160" cy="160" r="16" fill="none" stroke="#eee" stroke-width="0.8"/>
+          <circle cx="160" cy="160" r="32" fill="none" stroke="#eee" stroke-width="0.8"/>
+          <circle cx="160" cy="160" r="48" fill="none" stroke="#eee" stroke-width="0.8"/>
+          <circle cx="160" cy="160" r="64" fill="none" stroke="#eee" stroke-width="0.8"/>
+          <circle cx="160" cy="160" r="80" fill="none" stroke="#eee" stroke-width="0.8"/>
+          <circle cx="160" cy="160" r="96" fill="none" stroke="#eee" stroke-width="0.8"/>
+          <circle cx="160" cy="160" r="112" fill="none" stroke="#eee" stroke-width="0.8"/>
+          <circle cx="160" cy="160" r="128" fill="none" stroke="#ddd" stroke-width="1.2"/>
+          <line x1="160" y1="160" x2="160" y2="32" stroke="#ddd" stroke-width="1"/>
+          <line x1="160" y1="160" x2="251" y2="69" stroke="#ddd" stroke-width="1"/>
+          <line x1="160" y1="160" x2="288" y2="160" stroke="#ddd" stroke-width="1"/>
+          <line x1="160" y1="160" x2="251" y2="251" stroke="#ddd" stroke-width="1"/>
+          <line x1="160" y1="160" x2="160" y2="288" stroke="#ddd" stroke-width="1"/>
+          <line x1="160" y1="160" x2="69" y2="251" stroke="#ddd" stroke-width="1"/>
+          <line x1="160" y1="160" x2="32" y2="160" stroke="#ddd" stroke-width="1"/>
+          <line x1="160" y1="160" x2="69" y2="69" stroke="#ddd" stroke-width="1"/>
+          <text x="160" y="23" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#FF6B6B" font-family="DM Sans,sans-serif">Finances</text>
+          <text x="268" y="62" text-anchor="middle" font-size="7" font-weight="bold" fill="#FF9F43" font-family="DM Sans,sans-serif">Career /</text>
+          <text x="268" y="71" text-anchor="middle" font-size="7" font-weight="bold" fill="#FF9F43" font-family="DM Sans,sans-serif">Business</text>
+          <text x="304" y="157" text-anchor="start" font-size="7" font-weight="bold" fill="#FF6CAE" font-family="DM Sans,sans-serif">Family &amp;</text>
+          <text x="304" y="166" text-anchor="start" font-size="7" font-weight="bold" fill="#FF6CAE" font-family="DM Sans,sans-serif">Friends</text>
+          <text x="262" y="264" text-anchor="middle" font-size="7" font-weight="bold" fill="#A29BFE" font-family="DM Sans,sans-serif">Love &amp;</text>
+          <text x="262" y="273" text-anchor="middle" font-size="7" font-weight="bold" fill="#A29BFE" font-family="DM Sans,sans-serif">Romance</text>
+          <text x="160" y="305" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#6C5CE7" font-family="DM Sans,sans-serif">Self-care</text>
+          <text x="56" y="264" text-anchor="middle" font-size="7" font-weight="bold" fill="#4ECDC4" font-family="DM Sans,sans-serif">Personal</text>
+          <text x="56" y="273" text-anchor="middle" font-size="7" font-weight="bold" fill="#4ECDC4" font-family="DM Sans,sans-serif">Growth</text>
+          <text x="22" y="157" text-anchor="end" font-size="7.5" font-weight="bold" fill="#26de81" font-family="DM Sans,sans-serif">Rec-</text>
+          <text x="22" y="166" text-anchor="end" font-size="7.5" font-weight="bold" fill="#26de81" font-family="DM Sans,sans-serif">reation</text>
+          <text x="56" y="62" text-anchor="middle" font-size="7" font-weight="bold" fill="#f59e0b" font-family="DM Sans,sans-serif">Physical</text>
+          <text x="56" y="71" text-anchor="middle" font-size="7" font-weight="bold" fill="#f59e0b" font-family="DM Sans,sans-serif">Environment</text>
+          <text x="163" y="152" font-size="5.5" fill="#bbb" font-family="DM Sans">2</text>
+          <text x="163" y="138" font-size="5.5" fill="#bbb" font-family="DM Sans">4</text>
+          <text x="163" y="124" font-size="5.5" fill="#bbb" font-family="DM Sans">6</text>
+          <text x="163" y="110" font-size="5.5" fill="#bbb" font-family="DM Sans">8</text>
+          <text x="163" y="95" font-size="5.5" fill="#bbb" font-family="DM Sans">10</text>
+        </svg>
+      </div>
+      <p style="font-size:7.5pt;color:#888;text-align:center;margin-top:4px;">Shade or mark each spoke from the centre based on your score, then connect the dots</p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:5px;">
+      <div style="font-weight:700;font-size:9pt;color:#065f46;margin-bottom:6px;">Rate each area (1 = lowest · 10 = highest)</div>
+      <div class="score-row"><span class="score-label" style="color:#FF6B6B;">Finances</span><div class="score-box">/ 10</div></div>
+      <div class="score-row"><span class="score-label" style="color:#FF9F43;">Career / Business</span><div class="score-box">/ 10</div></div>
+      <div class="score-row"><span class="score-label" style="color:#FF6CAE;">Family &amp; Friends</span><div class="score-box">/ 10</div></div>
+      <div class="score-row"><span class="score-label" style="color:#A29BFE;">Love &amp; Romance</span><div class="score-box">/ 10</div></div>
+      <div class="score-row"><span class="score-label" style="color:#6C5CE7;">Self-care</span><div class="score-box">/ 10</div></div>
+      <div class="score-row"><span class="score-label" style="color:#4ECDC4;">Personal Growth</span><div class="score-box">/ 10</div></div>
+      <div class="score-row"><span class="score-label" style="color:#26de81;">Recreation</span><div class="score-box">/ 10</div></div>
+      <div class="score-row"><span class="score-label" style="color:#f59e0b;">Physical Environment</span><div class="score-box">/ 10</div></div>
+
+      <div style="margin-top:10px;background:#f0fdf4;border-radius:8px;padding:10px 12px;">
+        <div style="font-size:7.5pt;font-weight:700;color:#065f46;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px;">What does the shape reveal?</div>
+        <div class="writing-line-narrow"></div>
+        <div class="writing-line-narrow"></div>
+        <div class="writing-line-narrow"></div>
+        <div class="writing-line-narrow"></div>
+      </div>
+      <div style="margin-top:6px;background:#f0fdf4;border-radius:8px;padding:10px 12px;">
+        <div style="font-size:7.5pt;font-weight:700;color:#065f46;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px;">Which 2–3 areas most need attention?</div>
+        <div class="writing-line-narrow"></div>
+        <div class="writing-line-narrow"></div>
+        <div class="writing-line-narrow"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-footer"><span>Section 05 — Wheel of Life</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 8 — EVALUATION (part 1)
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(135deg,#7c3aed,#a855f7);">
+    <div class="banner-blob" style="width:180px;height:180px;background:#c084fc;top:-60px;left:-40px;"></div>
+    <div class="banner-num">06</div>
+    <h1>Evaluation Exercise</h1>
+    <p class="sub">For each area reflect on: Why did you rate it this way? What do you want to change? How would the ideal situation look? Are your beliefs helping or holding you back?</p>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px;flex:1;">
+    <div style="border-left:4px solid #FF6B6B;padding-left:12px;">
+      <div style="font-family:'Playfair Display',serif;font-size:11pt;font-weight:700;color:#FF6B6B;margin-bottom:6px;">Self-care</div>
+      <div class="ruled-area" style="min-height:80px;"></div>
+    </div>
+    <div style="border-left:4px solid #4ECDC4;padding-left:12px;">
+      <div style="font-family:'Playfair Display',serif;font-size:11pt;font-weight:700;color:#0d9488;margin-bottom:6px;">Personal Growth &amp; Learning</div>
+      <div class="ruled-area" style="min-height:80px;"></div>
+    </div>
+    <div style="border-left:4px solid #f59e0b;padding-left:12px;">
+      <div style="font-family:'Playfair Display',serif;font-size:11pt;font-weight:700;color:#d97706;margin-bottom:6px;">Recreation</div>
+      <div class="ruled-area" style="min-height:80px;"></div>
+    </div>
+    <div style="border-left:4px solid #6366f1;padding-left:12px;">
+      <div style="font-family:'Playfair Display',serif;font-size:11pt;font-weight:700;color:#4338ca;margin-bottom:6px;">Physical Environment</div>
+      <div class="ruled-area" style="flex:1;min-height:80px;"></div>
+    </div>
+  </div>
+
+  <div class="pg-footer"><span>Section 06 — Evaluation Exercise (1 of 2)</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- PAGE 9 — EVALUATION part 2 -->
+<div class="page-wrap">
+  <div style="font-family:'Playfair Display',serif;font-size:14pt;font-weight:700;color:#7c3aed;margin-bottom:12px;">06 &nbsp;Evaluation Exercise (continued)</div>
+
+  <div style="display:flex;flex-direction:column;gap:12px;flex:1;">
+    <div style="border-left:4px solid #FB7185;padding-left:12px;">
+      <div style="font-family:'Playfair Display',serif;font-size:11pt;font-weight:700;color:#be185d;margin-bottom:6px;">Finances</div>
+      <div class="ruled-area" style="min-height:80px;"></div>
+    </div>
+    <div style="border-left:4px solid #A855F7;padding-left:12px;">
+      <div style="font-family:'Playfair Display',serif;font-size:11pt;font-weight:700;color:#7c3aed;margin-bottom:6px;">Business &amp; Career</div>
+      <div class="ruled-area" style="min-height:80px;"></div>
+    </div>
+    <div style="border-left:4px solid #10b981;padding-left:12px;">
+      <div style="font-family:'Playfair Display',serif;font-size:11pt;font-weight:700;color:#065f46;margin-bottom:6px;">Family &amp; Friends</div>
+      <div class="ruled-area" style="min-height:80px;"></div>
+    </div>
+    <div style="border-left:4px solid #f59e0b;padding-left:12px;">
+      <div style="font-family:'Playfair Display',serif;font-size:11pt;font-weight:700;color:#b45309;margin-bottom:6px;">Love &amp; Romance</div>
+      <div class="ruled-area" style="flex:1;min-height:80px;"></div>
+    </div>
+  </div>
+
+  <div class="pg-footer"><span>Section 06 — Evaluation Exercise (2 of 2)</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 10 — LIMITING BELIEFS
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(135deg,#be185d,#e11d48);">
+    <div class="banner-blob" style="width:180px;height:180px;background:#fda4af;top:-60px;right:-40px;"></div>
+    <div class="banner-num">07</div>
+    <h1>Letting Go of Limiting Beliefs</h1>
+    <p class="sub">Choose your biggest, strongest, or most harmful limiting belief. Work through these questions to release it. You can repeat this process for multiple beliefs.</p>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px;flex:1;">
+    <div style="border-left:4px solid #FB7185;padding-left:12px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><span style="font-size:14px;">🔍</span><div style="font-weight:700;font-size:9.5pt;color:#be185d;">What is the limiting belief? Name it clearly and honestly.</div></div>
+      <div class="ruled-area" style="min-height:80px;"></div>
+    </div>
+    <div style="border-left:4px solid #f59e0b;padding-left:12px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><span style="font-size:14px;">🔎</span><div style="font-weight:700;font-size:9.5pt;color:#d97706;">What is proof that this belief is NOT true? List the evidence.</div></div>
+      <div class="ruled-area" style="min-height:100px;"></div>
+    </div>
+    <div style="border-left:4px solid #10b981;padding-left:12px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><span style="font-size:14px;">✨</span><div style="font-weight:700;font-size:9.5pt;color:#065f46;">What empowering thought can you replace it with?</div></div>
+      <div class="ruled-area" style="min-height:80px;"></div>
+    </div>
+    <div style="border-left:4px solid #be185d;padding-left:12px;">
+      <div style="font-weight:700;font-size:9.5pt;color:#be185d;margin-bottom:6px;">Second Limiting Belief (optional)</div>
+      <div style="font-size:8pt;color:#888;margin-bottom:3px;">The belief:</div>
+      <div class="ruled-area" style="min-height:34px;margin-bottom:6px;"></div>
+      <div style="font-size:8pt;color:#888;margin-bottom:3px;">Evidence it's not true:</div>
+      <div class="ruled-area" style="min-height:34px;margin-bottom:6px;"></div>
+      <div style="font-size:8pt;color:#888;margin-bottom:3px;">Empowering replacement:</div>
+      <div class="ruled-area" style="flex:1;min-height:34px;"></div>
+    </div>
+  </div>
+
+  <div class="pg-footer"><span>Section 07 — Letting Go of Limiting Beliefs</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 11 — FEAR AUDIT
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(135deg,#7f1d1d,#dc2626);">
+    <div class="banner-blob" style="width:180px;height:180px;background:#f87171;top:-60px;left:-40px;"></div>
+    <div class="banner-num">08</div>
+    <h1>Fear Audit</h1>
+    <p class="sub">A fear named is a fear weakened. Most of what holds us back lives in the shadows. This exercise brings your fears into the light — where they lose their power.</p>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px;flex:1;">
+    <div>
+      <div class="prompt" style="color:#dc2626;"><div class="prompt-dot" style="background:#dc2626;"></div>All my fears — write freely, no editing<div class="prompt-line" style="background:#dc2626;"></div></div>
+      <div class="ruled-area" style="min-height:80px;"></div>
+    </div>
+
+    <div style="font-weight:700;font-size:9pt;color:#1e1b4b;border-top:1px solid #eee;padding-top:10px;">Examine Your Biggest Fear</div>
+
+    <div style="border-left:4px solid #dc2626;padding-left:12px;">
+      <div style="font-size:8.5pt;font-weight:700;color:#dc2626;margin-bottom:5px;">My biggest fear is…</div>
+      <div class="ruled-area" style="min-height:36px;"></div>
+    </div>
+    <div style="border-left:4px solid #f97316;padding-left:12px;">
+      <div style="font-size:8.5pt;font-weight:700;color:#c2410c;margin-bottom:5px;">What is the worst realistic outcome if this fear came true?</div>
+      <div class="ruled-area" style="min-height:56px;"></div>
+    </div>
+    <div style="border-left:4px solid #eab308;padding-left:12px;">
+      <div style="font-size:8.5pt;font-weight:700;color:#a16207;margin-bottom:5px;">Could I handle or recover from that outcome? How?</div>
+      <div class="ruled-area" style="min-height:56px;"></div>
+    </div>
+    <div style="border-left:4px solid #10b981;padding-left:12px;">
+      <div style="font-size:8.5pt;font-weight:700;color:#065f46;margin-bottom:5px;">What is the cost of letting this fear continue to run my life?</div>
+      <div class="ruled-area" style="min-height:56px;"></div>
+    </div>
+    <div style="background:linear-gradient(135deg,#7f1d1d,#dc2626);border-radius:8px;padding:12px 14px;flex:1;">
+      <div style="font-size:8.5pt;font-weight:700;color:rgba(255,255,255,0.85);margin-bottom:6px;">What would I do if I were not afraid? (This is your compass.)</div>
+      <div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:24px;margin-bottom:4px;"></div>
+      <div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:24px;margin-bottom:4px;"></div>
+      <div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:24px;"></div>
+    </div>
+  </div>
+
+  <div class="pg-footer"><span>Section 08 — Fear Audit</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 12 — THE 5 WHYS
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(135deg,#0369a1,#0ea5e9);">
+    <div class="banner-blob" style="width:180px;height:180px;background:#38bdf8;bottom:-50px;right:-30px;"></div>
+    <div class="banner-num">09</div>
+    <h1>The 5 Whys</h1>
+    <p class="sub">Start with your most important goal. Ask "Why does this matter to me?" Take that answer and ask why that matters. Keep going — 5 levels deep. By the fifth why you will almost always find something deeply intrinsic.</p>
+  </div>
+
+  <div style="background:#f0f9ff;border-radius:8px;padding:10px 14px;margin-bottom:10px;flex-shrink:0;">
+    <div style="font-size:8.5pt;font-weight:700;color:#0369a1;margin-bottom:5px;">My Goal or Commitment</div>
+    <div class="writing-line"></div>
+    <div class="writing-line"></div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:8px;flex:1;">
+    <div style="display:flex;gap:10px;align-items:flex-start;border-left:5px solid hsl(218,80%,49%);padding-left:12px;">
+      <div style="width:26px;height:26px;background:hsl(218,80%,49%);border-radius:7px;color:white;font-weight:700;font-size:11pt;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">1</div>
+      <div style="flex:1;">
+        <div style="font-size:9pt;font-weight:700;color:#1e1b4b;margin-bottom:4px;">Why does this goal matter to me?</div>
+        <div style="font-size:8pt;color:#888;margin-bottom:4px;">Because…</div>
+        <div class="ruled-area" style="min-height:50px;"></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:flex-start;border-left:5px solid hsl(236,80%,53%);padding-left:12px;">
+      <div style="width:26px;height:26px;background:hsl(236,80%,53%);border-radius:7px;color:white;font-weight:700;font-size:11pt;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">2</div>
+      <div style="flex:1;">
+        <div style="font-size:9pt;font-weight:700;color:#1e1b4b;margin-bottom:4px;">Why does that matter to me?</div>
+        <div style="font-size:8pt;color:#888;margin-bottom:4px;">Because…</div>
+        <div class="ruled-area" style="min-height:50px;"></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:flex-start;border-left:5px solid hsl(254,80%,57%);padding-left:12px;">
+      <div style="width:26px;height:26px;background:hsl(254,80%,57%);border-radius:7px;color:white;font-weight:700;font-size:11pt;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">3</div>
+      <div style="flex:1;">
+        <div style="font-size:9pt;font-weight:700;color:#1e1b4b;margin-bottom:4px;">Why does that matter to me?</div>
+        <div style="font-size:8pt;color:#888;margin-bottom:4px;">Because…</div>
+        <div class="ruled-area" style="min-height:50px;"></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:flex-start;border-left:5px solid hsl(272,80%,61%);padding-left:12px;">
+      <div style="width:26px;height:26px;background:hsl(272,80%,61%);border-radius:7px;color:white;font-weight:700;font-size:11pt;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">4</div>
+      <div style="flex:1;">
+        <div style="font-size:9pt;font-weight:700;color:#1e1b4b;margin-bottom:4px;">Why does that matter to me?</div>
+        <div style="font-size:8pt;color:#888;margin-bottom:4px;">Because…</div>
+        <div class="ruled-area" style="min-height:50px;"></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:flex-start;border-left:5px solid hsl(290,78%,62%);padding-left:12px;">
+      <div style="width:26px;height:26px;background:hsl(290,78%,62%);border-radius:7px;color:white;font-weight:700;font-size:11pt;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">5</div>
+      <div style="flex:1;">
+        <div style="font-size:9pt;font-weight:700;color:#1e1b4b;margin-bottom:4px;">Why does that matter to me?</div>
+        <div style="font-size:8pt;color:#888;margin-bottom:4px;">Because…</div>
+        <div class="ruled-area" style="min-height:50px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#0369a1,#0ea5e9);border-radius:8px;padding:12px 14px;margin-top:10px;flex-shrink:0;">
+    <div style="font-size:8.5pt;font-weight:700;color:rgba(255,255,255,0.85);margin-bottom:3px;">My Deep Why — "At the deepest level, I want this because…"</div>
+    <div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:24px;margin-bottom:4px;"></div>
+    <div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:24px;"></div>
+  </div>
+
+  <div class="pg-footer"><span>Section 09 — The 5 Whys</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 13 — FUTURE SELF LETTER (part 1)
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(135deg,#581c87,#7c3aed,#4f46e5);">
+    <div class="banner-blob" style="width:180px;height:180px;background:#c084fc;top:-60px;right:-40px;"></div>
+    <div class="banner-num">10</div>
+    <h1>Letter from My Future Self</h1>
+    <p class="sub">Close your eyes. Imagine yourself 3 years from now — you have done the work, kept the commitments, grown into who you know you can be. Write to your present self from that place.</p>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;flex-shrink:0;">
+    <div>
+      <div style="font-size:8pt;font-weight:700;color:#7c3aed;letter-spacing:0.08em;text-transform:uppercase;">From: Future Me</div>
+      <div style="font-size:8.5pt;color:#888;margin-top:4px;">Date: <span style="border-bottom:1px solid #ccc;display:inline-block;width:110px;">&nbsp;</span></div>
+    </div>
+    <div style="font-size:22px;">💌</div>
+  </div>
+
+  <div style="font-size:9.5pt;color:#555;font-style:italic;margin-bottom:10px;flex-shrink:0;">Dear <span style="border-bottom:1px solid #ccc;display:inline-block;width:110px;">&nbsp;</span>,</div>
+
+  <div class="ruled-area" style="flex:1;"></div>
+
+  <div class="pg-footer"><span>Section 10 — Letter from My Future Self (page 1 of 2)</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- PAGE 14 — FUTURE SELF LETTER continued -->
+<div class="page-wrap">
+  <div style="font-family:'Playfair Display',serif;font-size:14pt;font-weight:700;color:#7c3aed;margin-bottom:10px;">10 &nbsp;Letter from My Future Self (continued)</div>
+
+  <div class="ruled-area" style="min-height:160px;margin-bottom:12px;"></div>
+
+  <div style="font-size:9.5pt;color:#555;font-style:italic;margin-bottom:4px;flex-shrink:0;">With love and pride,</div>
+  <div style="font-size:9.5pt;color:#7c3aed;font-style:italic;margin-bottom:14px;flex-shrink:0;">Future Me ✨</div>
+
+  <div style="background:linear-gradient(135deg,#581c87,#7c3aed);border-radius:8px;padding:14px 16px;flex-shrink:0;">
+    <div style="font-size:8.5pt;font-weight:700;color:rgba(255,255,255,0.85);margin-bottom:8px;">What did writing this reveal? What surprised you? What do you most want to remember?</div>
+    <div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:24px;margin-bottom:4px;"></div>
+    <div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:24px;margin-bottom:4px;"></div>
+    <div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:24px;"></div>
+  </div>
+
+  <div class="ruled-area" style="flex:1;margin-top:12px;"></div>
+
+  <div class="pg-footer"><span>Section 10 — Letter from My Future Self (page 2 of 2)</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 15 — COMMITMENTS (part 1)
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(135deg,#b45309,#d97706);">
+    <div class="banner-blob" style="width:180px;height:180px;background:#fbbf24;top:-50px;left:-40px;"></div>
+    <div class="banner-num">11</div>
+    <h1>My Commitments</h1>
+    <p class="sub">Based on your evaluation, make three powerful commitments to yourself. These are promises — not goals, not wishes. Write them with intention.</p>
+  </div>
+
+  <div class="quote-block">
+    <p>Do not think that what is hard for you to master is humanly impossible; but if a thing is humanly possible, consider it to be within your reach.</p>
+    <div class="attr">— Marcus Aurelius, Meditations</div>
+  </div>
+
+  <!-- Motivation primer -->
+  <div style="background:#f8f7ff;border-radius:8px;padding:10px 14px;margin-bottom:10px;flex-shrink:0;">
+    <div style="font-size:8.5pt;font-weight:700;color:#1e1b4b;margin-bottom:8px;">Understanding Your Motivation</div>
+    <div class="col-2" style="gap:8px;margin-bottom:8px;">
+      <div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-radius:8px;padding:10px;border-top:3px solid #10b981;">
+        <div style="font-size:8pt;font-weight:700;color:#065f46;margin-bottom:4px;">🌿 Intrinsic Motivation</div>
+        <p style="font-size:7.5pt;color:#374151;line-height:1.55;">Driven from <strong>within</strong> — by curiosity, purpose, values, or the joy of growth. Deeply sustaining. e.g. Learning to grow · Living by your values</p>
+      </div>
+      <div style="background:linear-gradient(135deg,#fff7ed,#ffedd5);border-radius:8px;padding:10px;border-top:3px solid #f59e0b;">
+        <div style="font-size:8pt;font-weight:700;color:#92400e;margin-bottom:4px;">🏆 Extrinsic Motivation</div>
+        <p style="font-size:7.5pt;color:#374151;line-height:1.55;">Driven by <strong>external</strong> rewards — money, status, approval. Can spark action but rarely sustains fulfilment alone.</p>
+      </div>
+    </div>
+    <div style="background:#eef2ff;border-radius:6px;padding:8px 10px;border-left:3px solid #6366f1;">
+      <p style="font-size:7.5pt;color:#374151;line-height:1.5;"><strong style="color:#4338ca;">The sweet spot:</strong> external goals rooted in intrinsic values. Ask yourself: does this align with who I truly want to become?</p>
+    </div>
+  </div>
+
+  <!-- Commitment 1 -->
+  <div style="border-top:4px solid #FF6B6B;background:white;border-radius:0 0 8px 8px;padding:12px 14px;border:1.5px solid #ffe4e4;border-top:4px solid #FF6B6B;flex:1;display:flex;flex-direction:column;gap:8px;">
+    <div style="display:flex;align-items:center;gap:10px;"><div style="width:32px;height:32px;background:#fff0f0;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">🔥</div><div><div style="font-family:'Playfair Display',serif;font-size:11pt;font-weight:700;color:#FF6B6B;">Commitment One</div><div style="font-size:7.5pt;color:#999;">The most important change I will make</div></div></div>
+    <div>
+      <div style="font-size:7.5pt;font-weight:700;color:#FF6B6B;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:4px;">I commit to…</div>
+      <div class="ruled-area" style="min-height:52px;"></div>
+    </div>
+    <div>
+      <div style="font-size:7.5pt;font-weight:700;color:#888;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:4px;">Because…</div>
+      <div class="ruled-area" style="min-height:36px;"></div>
+    </div>
+    <div>
+      <div style="font-size:7.5pt;font-weight:700;color:#888;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:4px;">I will know I've succeeded when…</div>
+      <div class="ruled-area" style="flex:1;min-height:36px;"></div>
+    </div>
+  </div>
+
+  <div class="pg-footer"><span>Section 11 — My Commitments (1 of 2)</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- PAGE 16 — COMMITMENTS part 2 -->
+<div class="page-wrap">
+  <div style="font-family:'Playfair Display',serif;font-size:14pt;font-weight:700;color:#d97706;margin-bottom:12px;">11 &nbsp;My Commitments (continued)</div>
+
+  <!-- Commitment 2 -->
+  <div style="border-top:4px solid #4ECDC4;background:white;border-radius:0 0 8px 8px;padding:12px 14px;border:1.5px solid #ccfbf1;border-top:4px solid #4ECDC4;margin-bottom:12px;display:flex;flex-direction:column;gap:8px;">
+    <div style="display:flex;align-items:center;gap:10px;"><div style="width:32px;height:32px;background:#f0fdfc;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">🌱</div><div><div style="font-family:'Playfair Display',serif;font-size:11pt;font-weight:700;color:#0d9488;">Commitment Two</div><div style="font-size:7.5pt;color:#999;">A habit or behaviour I will cultivate</div></div></div>
+    <div>
+      <div style="font-size:7.5pt;font-weight:700;color:#0d9488;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:4px;">I commit to…</div>
+      <div class="ruled-area" style="min-height:52px;"></div>
+    </div>
+    <div>
+      <div style="font-size:7.5pt;font-weight:700;color:#888;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:4px;">Because…</div>
+      <div class="ruled-area" style="min-height:36px;"></div>
+    </div>
+    <div>
+      <div style="font-size:7.5pt;font-weight:700;color:#888;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:4px;">I will know I've succeeded when…</div>
+      <div class="ruled-area" style="min-height:36px;"></div>
+    </div>
+  </div>
+
+  <!-- Commitment 3 -->
+  <div style="border-top:4px solid #A855F7;background:white;border-radius:0 0 8px 8px;padding:12px 14px;border:1.5px solid #ede9fe;border-top:4px solid #A855F7;margin-bottom:12px;display:flex;flex-direction:column;gap:8px;">
+    <div style="display:flex;align-items:center;gap:10px;"><div style="width:32px;height:32px;background:#faf5ff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">⭐</div><div><div style="font-family:'Playfair Display',serif;font-size:11pt;font-weight:700;color:#A855F7;">Commitment Three</div><div style="font-size:7.5pt;color:#999;">A mindset or relationship I will invest in</div></div></div>
+    <div>
+      <div style="font-size:7.5pt;font-weight:700;color:#A855F7;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:4px;">I commit to…</div>
+      <div class="ruled-area" style="min-height:52px;"></div>
+    </div>
+    <div>
+      <div style="font-size:7.5pt;font-weight:700;color:#888;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:4px;">Because…</div>
+      <div class="ruled-area" style="min-height:36px;"></div>
+    </div>
+    <div>
+      <div style="font-size:7.5pt;font-weight:700;color:#888;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:4px;">I will know I've succeeded when…</div>
+      <div class="ruled-area" style="min-height:36px;"></div>
+    </div>
+  </div>
+
+  <div class="sig-wrap">
+    <p style="font-size:9pt;color:#92400e;font-weight:500;">Sign your name below as a promise to yourself</p>
+    <div class="sig-line-el"></div>
+    <div class="sig-note">SIGNATURE &nbsp;·&nbsp; DATE: _______________</div>
+  </div>
+
+  <div class="ruled-area" style="flex:1;margin-top:12px;"></div>
+
+  <div class="pg-footer"><span>Section 11 — My Commitments (2 of 2)</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 17 — STRATEGY (THE WHAT)
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(135deg,#0f4c75,#1b6ca8);">
+    <div class="banner-blob" style="width:180px;height:180px;background:#38bdf8;top:-60px;right:-40px;"></div>
+    <div class="banner-num">12</div>
+    <h1>My Growth Strategy</h1>
+    <p class="sub">Map out both the what and the how of your journey. Clarity of direction transforms intention into action.</p>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-shrink:0;">
+    <div style="height:2px;flex:1;background:linear-gradient(to right,#0ea5e9,transparent);border-radius:2px;"></div>
+    <span style="font-family:'Playfair Display',serif;font-size:15pt;font-weight:700;color:#0f4c75;">The WHAT</span>
+    <div style="height:2px;flex:1;background:linear-gradient(to left,#0ea5e9,transparent);border-radius:2px;"></div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px;flex:1;">
+    <div style="border-left:4px solid #0ea5e9;padding-left:12px;">
+      <div style="font-weight:700;font-size:9.5pt;color:#0369a1;margin-bottom:5px;">🎯 My Vision (1–3 years) — paint a vivid picture of your ideal life across the key areas</div>
+      <div class="ruled-area" style="min-height:100px;"></div>
+    </div>
+    <div style="border-left:4px solid #38bdf8;padding-left:12px;">
+      <div style="font-weight:700;font-size:9.5pt;color:#0369a1;margin-bottom:8px;">🏆 My Top 3 Goals (90 days) — specific, measurable outcomes</div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:5px;"><div style="width:22px;height:22px;background:#0ea5e9;border-radius:6px;color:white;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div><div style="flex:1;border-bottom:1.5px solid #bae6fd;height:22px;"></div></div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:5px;"><div style="width:22px;height:22px;background:#38bdf8;border-radius:6px;color:white;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div><div style="flex:1;border-bottom:1.5px solid #bae6fd;height:22px;"></div></div>
+      <div style="display:flex;gap:8px;align-items:center;"><div style="width:22px;height:22px;background:#7dd3fc;border-radius:6px;color:white;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div><div style="flex:1;border-bottom:1.5px solid #bae6fd;height:22px;"></div></div>
+    </div>
+    <div style="border-left:4px solid #7dd3fc;padding-left:12px;">
+      <div style="font-weight:700;font-size:9.5pt;color:#0369a1;margin-bottom:5px;">📍 Where I am starting from — my current strengths, resources and gaps</div>
+      <div class="ruled-area" style="flex:1;min-height:80px;"></div>
+    </div>
+  </div>
+
+  <div class="pg-footer"><span>Section 12 — My Growth Strategy (The WHAT)</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- PAGE 18 — STRATEGY (THE HOW) -->
+<div class="page-wrap">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-shrink:0;">
+    <div style="height:2px;flex:1;background:linear-gradient(to right,#f59e0b,transparent);border-radius:2px;"></div>
+    <span style="font-family:'Playfair Display',serif;font-size:15pt;font-weight:700;color:#92400e;">The HOW</span>
+    <div style="height:2px;flex:1;background:linear-gradient(to left,#f59e0b,transparent);border-radius:2px;"></div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px;flex:1;">
+    <div style="border-left:4px solid #f59e0b;padding-left:12px;">
+      <div style="font-weight:700;font-size:9.5pt;color:#b45309;margin-bottom:5px;">🪜 Key Actions &amp; Milestones — break each goal into 2–3 concrete steps</div>
+      <div class="ruled-area" style="min-height:90px;"></div>
+    </div>
+    <div style="border-left:4px solid #fbbf24;padding-left:12px;">
+      <div style="font-weight:700;font-size:9.5pt;color:#b45309;margin-bottom:6px;">🔁 Daily &amp; Weekly Habits — recurring practices that will compound over time</div>
+      <div class="col-2" style="gap:10px;">
+        <div>
+          <div style="font-size:7.5pt;font-weight:700;color:#d97706;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:5px;">Daily</div>
+          <div class="ruled-area" style="min-height:70px;"></div>
+        </div>
+        <div>
+          <div style="font-size:7.5pt;font-weight:700;color:#d97706;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:5px;">Weekly</div>
+          <div class="ruled-area" style="min-height:70px;"></div>
+        </div>
+      </div>
+    </div>
+    <div style="border-left:4px solid #10b981;padding-left:12px;">
+      <div style="font-weight:700;font-size:9.5pt;color:#065f46;margin-bottom:5px;">🤝 Support &amp; Resources — mentors, coaches, books, communities, tools</div>
+      <div class="ruled-area" style="min-height:70px;"></div>
+    </div>
+    <div style="border-left:4px solid #6366f1;padding-left:12px;">
+      <div style="font-weight:700;font-size:9.5pt;color:#3730a3;margin-bottom:5px;">🚧 Obstacles &amp; My Response Plan — what might get in the way and how I'll handle it</div>
+      <div class="ruled-area" style="min-height:70px;"></div>
+    </div>
+    <div style="border-left:4px solid #ec4899;padding-left:12px;">
+      <div style="font-weight:700;font-size:9.5pt;color:#be185d;margin-bottom:5px;">📅 How I Will Stay Accountable — review cadence, partner, metrics</div>
+      <div class="ruled-area" style="flex:1;min-height:60px;"></div>
+    </div>
+  </div>
+
+  <div class="pg-footer"><span>Section 12 — My Growth Strategy (The HOW)</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 19 — 30/60/90 CHECK-IN
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(135deg,#14532d,#15803d);">
+    <div class="banner-blob" style="width:180px;height:180px;background:#4ade80;top:-60px;right:-40px;"></div>
+    <div class="banner-num">13</div>
+    <h1>30 / 60 / 90 Day Check-In</h1>
+    <p class="sub">Use this template at 30, 60 and 90 days to stay honest and on track. Growth is not a single moment — it is a series of small, consistent choices reviewed regularly.</p>
+  </div>
+
+  <!-- Accountability partner -->
+  <div style="background:#f0fdf4;border-radius:8px;padding:10px 14px;margin-bottom:10px;border-left:4px solid #15803d;flex-shrink:0;">
+    <div style="font-size:8.5pt;font-weight:700;color:#14532d;margin-bottom:8px;">🤝 My Accountability Partner</div>
+    <div class="col-2" style="gap:12px;margin-bottom:6px;">
+      <div>
+        <div style="font-size:7.5pt;font-weight:700;color:#15803d;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px;">Name</div>
+        <div style="border-bottom:1.5px solid #bbf7d0;height:20px;"></div>
+      </div>
+      <div>
+        <div style="font-size:7.5pt;font-weight:700;color:#15803d;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px;">How we check in</div>
+        <div style="border-bottom:1.5px solid #bbf7d0;height:20px;"></div>
+      </div>
+    </div>
+    <div style="font-size:7.5pt;font-weight:700;color:#15803d;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px;">What I have asked them to do</div>
+    <div style="border-bottom:1.5px solid #bbf7d0;height:20px;"></div>
+  </div>
+
+  <!-- Three review columns -->
+  <div class="col-3" style="gap:8px;flex:1;">
+    <!-- 30 days -->
+    <div style="display:flex;flex-direction:column;gap:5px;">
+      <div style="background:#15803d;color:white;border-radius:7px;padding:7px 10px;font-weight:700;font-size:11pt;text-align:center;">30 Days</div>
+      <div style="font-size:7.5pt;color:#888;text-align:center;">Date: <span style="border-bottom:1px solid #ccc;display:inline-block;width:60px;">&nbsp;</span></div>
+      <div style="background:#f0fdf4;border-radius:7px;padding:8px 10px;flex:1;">
+        <div style="font-size:7pt;font-weight:700;color:#15803d;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:4px;">✅ Accomplished</div>
+        <div class="ruled-area" style="min-height:46px;margin-bottom:6px;"></div>
+        <div style="font-size:7pt;font-weight:700;color:#d97706;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:4px;">⚡ Got in my way</div>
+        <div class="ruled-area" style="min-height:40px;margin-bottom:6px;"></div>
+        <div style="font-size:7pt;font-weight:700;color:#0369a1;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:4px;">💡 I learned</div>
+        <div class="ruled-area" style="min-height:40px;margin-bottom:6px;"></div>
+        <div style="font-size:7pt;font-weight:700;color:#7c3aed;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:4px;">🔄 Do differently</div>
+        <div class="ruled-area" style="min-height:40px;margin-bottom:6px;"></div>
+        <div style="font-size:7pt;font-weight:700;color:#be185d;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:4px;">🎯 Next focus</div>
+        <div class="ruled-area" style="flex:1;min-height:40px;"></div>
+      </div>
+    </div>
+    <!-- 60 days -->
+    <div style="display:flex;flex-direction:column;gap:5px;">
+      <div style="background:#047857;color:white;border-radius:7px;padding:7px 10px;font-weight:700;font-size:11pt;text-align:center;">60 Days</div>
+      <div style="font-size:7.5pt;color:#888;text-align:center;">Date: <span style="border-bottom:1px solid #ccc;display:inline-block;width:60px;">&nbsp;</span></div>
+      <div style="background:#f0fdf4;border-radius:7px;padding:8px 10px;flex:1;">
+        <div style="font-size:7pt;font-weight:700;color:#15803d;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:4px;">✅ Accomplished</div>
+        <div class="ruled-area" style="min-height:46px;margin-bottom:6px;"></div>
+        <div style="font-size:7pt;font-weight:700;color:#d97706;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:4px;">⚡ Got in my way</div>
+        <div class="ruled-area" style="min-height:40px;margin-bottom:6px;"></div>
+        <div style="font-size:7pt;font-weight:700;color:#0369a1;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:4px;">💡 I learned</div>
+        <div class="ruled-area" style="min-height:40px;margin-bottom:6px;"></div>
+        <div style="font-size:7pt;font-weight:700;color:#7c3aed;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:4px;">🔄 Do differently</div>
+        <div class="ruled-area" style="min-height:40px;margin-bottom:6px;"></div>
+        <div style="font-size:7pt;font-weight:700;color:#be185d;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:4px;">🎯 Next focus</div>
+        <div class="ruled-area" style="flex:1;min-height:40px;"></div>
+      </div>
+    </div>
+    <!-- 90 days -->
+    <div style="display:flex;flex-direction:column;gap:5px;">
+      <div style="background:#065f46;color:white;border-radius:7px;padding:7px 10px;font-weight:700;font-size:11pt;text-align:center;">90 Days</div>
+      <div style="font-size:7.5pt;color:#888;text-align:center;">Date: <span style="border-bottom:1px solid #ccc;display:inline-block;width:60px;">&nbsp;</span></div>
+      <div style="background:#f0fdf4;border-radius:7px;padding:8px 10px;flex:1;">
+        <div style="font-size:7pt;font-weight:700;color:#15803d;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:4px;">✅ Accomplished</div>
+        <div class="ruled-area" style="min-height:46px;margin-bottom:6px;"></div>
+        <div style="font-size:7pt;font-weight:700;color:#d97706;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:4px;">⚡ Got in my way</div>
+        <div class="ruled-area" style="min-height:40px;margin-bottom:6px;"></div>
+        <div style="font-size:7pt;font-weight:700;color:#0369a1;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:4px;">💡 I learned</div>
+        <div class="ruled-area" style="min-height:40px;margin-bottom:6px;"></div>
+        <div style="font-size:7pt;font-weight:700;color:#7c3aed;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:4px;">🔄 Do differently</div>
+        <div class="ruled-area" style="min-height:40px;margin-bottom:6px;"></div>
+        <div style="font-size:7pt;font-weight:700;color:#be185d;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:4px;">🎯 What's next</div>
+        <div class="ruled-area" style="flex:1;min-height:40px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-footer"><span>Section 13 — 30/60/90 Day Check-In</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 20 — CELEBRATE WINS
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(135deg,#c2410c,#ea580c,#f97316);">
+    <div class="banner-blob" style="width:180px;height:180px;background:#fb923c;top:-60px;right:-40px;"></div>
+    <div class="banner-num">14</div>
+    <h1>Celebrate Your Wins 🏅</h1>
+    <p class="sub">Progress deserves to be acknowledged. Celebrating wins reinforces the belief that you are capable of change and keeps you motivated for what's next. You are allowed to feel proud.</p>
+  </div>
+
+  <div style="font-size:8.5pt;font-weight:700;color:#c2410c;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;flex-shrink:0;">My Win Wall — record every win here (big and small)</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:12px;flex-shrink:0;">
+    <div style="background:#fff0f0;border:1.5px solid #fca5a5;border-radius:7px;padding:8px 10px;display:flex;align-items:center;gap:6px;min-height:32px;"><span style="font-size:12px;flex-shrink:0;">🏅</span><div style="flex:1;border-bottom:1px solid #fca5a5;height:18px;"></div></div>
+    <div style="background:#fff7ed;border:1.5px solid #fed7aa;border-radius:7px;padding:8px 10px;display:flex;align-items:center;gap:6px;min-height:32px;"><span style="font-size:12px;flex-shrink:0;">🏅</span><div style="flex:1;border-bottom:1px solid #fed7aa;height:18px;"></div></div>
+    <div style="background:#fffbeb;border:1.5px solid #fde68a;border-radius:7px;padding:8px 10px;display:flex;align-items:center;gap:6px;min-height:32px;"><span style="font-size:12px;flex-shrink:0;">🏅</span><div style="flex:1;border-bottom:1px solid #fde68a;height:18px;"></div></div>
+    <div style="background:#f0fdf4;border:1.5px solid #a7f3d0;border-radius:7px;padding:8px 10px;display:flex;align-items:center;gap:6px;min-height:32px;"><span style="font-size:12px;flex-shrink:0;">🏅</span><div style="flex:1;border-bottom:1px solid #a7f3d0;height:18px;"></div></div>
+    <div style="background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:7px;padding:8px 10px;display:flex;align-items:center;gap:6px;min-height:32px;"><span style="font-size:12px;flex-shrink:0;">🏅</span><div style="flex:1;border-bottom:1px solid #bae6fd;height:18px;"></div></div>
+    <div style="background:#faf5ff;border:1.5px solid #e9d5ff;border-radius:7px;padding:8px 10px;display:flex;align-items:center;gap:6px;min-height:32px;"><span style="font-size:12px;flex-shrink:0;">🏅</span><div style="flex:1;border-bottom:1px solid #e9d5ff;height:18px;"></div></div>
+    <div style="background:#fdf2f8;border:1.5px solid #fbcfe8;border-radius:7px;padding:8px 10px;display:flex;align-items:center;gap:6px;min-height:32px;"><span style="font-size:12px;flex-shrink:0;">🏅</span><div style="flex:1;border-bottom:1px solid #fbcfe8;height:18px;"></div></div>
+    <div style="background:#fff0f0;border:1.5px solid #fca5a5;border-radius:7px;padding:8px 10px;display:flex;align-items:center;gap:6px;min-height:32px;"><span style="font-size:12px;flex-shrink:0;">🏅</span><div style="flex:1;border-bottom:1px solid #fca5a5;height:18px;"></div></div>
+    <div style="background:#fffbeb;border:1.5px solid #fde68a;border-radius:7px;padding:8px 10px;display:flex;align-items:center;gap:6px;min-height:32px;"><span style="font-size:12px;flex-shrink:0;">🏅</span><div style="flex:1;border-bottom:1px solid #fde68a;height:18px;"></div></div>
+    <div style="background:#f0fdf4;border:1.5px solid #a7f3d0;border-radius:7px;padding:8px 10px;display:flex;align-items:center;gap:6px;min-height:32px;"><span style="font-size:12px;flex-shrink:0;">🏅</span><div style="flex:1;border-bottom:1px solid #a7f3d0;height:18px;"></div></div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px;flex:1;">
+    <div style="border-left:4px solid #ea580c;padding-left:12px;">
+      <div style="font-size:8.5pt;font-weight:700;color:#ea580c;margin-bottom:5px;">The win I am most proud of so far</div>
+      <div class="ruled-area" style="min-height:70px;"></div>
+    </div>
+    <div style="border-left:4px solid #f97316;padding-left:12px;">
+      <div style="font-size:8.5pt;font-weight:700;color:#c2410c;margin-bottom:5px;">How I have grown — what would past me think?</div>
+      <div class="ruled-area" style="min-height:70px;"></div>
+    </div>
+    <div style="border-left:4px solid #fbbf24;padding-left:12px;">
+      <div style="font-size:8.5pt;font-weight:700;color:#d97706;margin-bottom:5px;">How I will celebrate (properly) — name a meaningful way to honour this milestone</div>
+      <div class="ruled-area" style="flex:1;min-height:50px;"></div>
+    </div>
+  </div>
+
+  <div class="pg-footer"><span>Section 14 — Celebrate Your Wins</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 21 — PROGRESS TRACKER
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(135deg,#1e1b4b,#312e81,#1e3a5f);">
+    <div class="banner-blob" style="width:180px;height:180px;background:#6366f1;top:-60px;right:-40px;"></div>
+    <div class="banner-num">15</div>
+    <h1>Progress Tracker</h1>
+    <p class="sub">A visual snapshot of your journey. Tick sections as complete, rate your weekly momentum, and track your habits. Then reflect on your growth as a whole.</p>
+  </div>
+
+  <div class="col-2" style="gap:12px;flex-shrink:0;margin-bottom:10px;">
+    <!-- Completion checklist -->
+    <div style="background:#f8f8ff;border-radius:8px;padding:12px 14px;">
+      <div style="font-size:8.5pt;font-weight:700;color:#1e1b4b;margin-bottom:8px;">Workbook Completion</div>
+      <div class="check-item" style="border-color:#6366f120;"><div class="check-box" style="border-color:#6366f1;"></div><span style="font-size:8pt;">01 Welcome &amp; Intentions</span></div>
+      <div class="check-item" style="border-color:#7c3aed20;"><div class="check-box" style="border-color:#7c3aed;"></div><span style="font-size:8pt;">02 My Core Values</span></div>
+      <div class="check-item" style="border-color:#10b98120;"><div class="check-box" style="border-color:#10b981;"></div><span style="font-size:8pt;">03 My Strengths Inventory</span></div>
+      <div class="check-item" style="border-color:#f59e0b20;"><div class="check-box" style="border-color:#f59e0b;"></div><span style="font-size:8pt;">04 Empowering Questions</span></div>
+      <div class="check-item" style="border-color:#FF6B6B20;"><div class="check-box" style="border-color:#FF6B6B;"></div><span style="font-size:8pt;">05 Wheel of Life</span></div>
+      <div class="check-item" style="border-color:#A855F720;"><div class="check-box" style="border-color:#A855F7;"></div><span style="font-size:8pt;">06 Evaluation Exercise</span></div>
+      <div class="check-item" style="border-color:#be185d20;"><div class="check-box" style="border-color:#be185d;"></div><span style="font-size:8pt;">07 Limiting Beliefs</span></div>
+      <div class="check-item" style="border-color:#dc262620;"><div class="check-box" style="border-color:#dc2626;"></div><span style="font-size:8pt;">08 Fear Audit</span></div>
+      <div class="check-item" style="border-color:#0369a120;"><div class="check-box" style="border-color:#0369a1;"></div><span style="font-size:8pt;">09 The 5 Whys</span></div>
+      <div class="check-item" style="border-color:#7c3aed20;"><div class="check-box" style="border-color:#7c3aed;"></div><span style="font-size:8pt;">10 Future Self Letter</span></div>
+      <div class="check-item" style="border-color:#d9770620;"><div class="check-box" style="border-color:#d97706;"></div><span style="font-size:8pt;">11 My Commitments</span></div>
+      <div class="check-item" style="border-color:#0f4c7520;"><div class="check-box" style="border-color:#0f4c75;"></div><span style="font-size:8pt;">12 My Growth Strategy</span></div>
+      <div class="check-item" style="border-color:#15803d20;"><div class="check-box" style="border-color:#15803d;"></div><span style="font-size:8pt;">13 30/60/90 Check-In</span></div>
+      <div class="check-item" style="border-color:#c2410c20;"><div class="check-box" style="border-color:#c2410c;"></div><span style="font-size:8pt;">14 Celebrate Wins</span></div>
+      <div class="check-item" style="border:none;padding-bottom:0;"><div class="check-box" style="border-color:#1e1b4b;"></div><span style="font-size:8pt;">15 Progress Tracker</span></div>
+      <div style="margin-top:10px;padding-top:8px;border-top:1px solid #eee;">
+        <div style="font-size:7.5pt;color:#666;">Sections complete: <span style="font-size:11pt;font-weight:700;color:#1e1b4b;">_____ / 15</span></div>
+      </div>
+    </div>
+
+    <!-- Weekly momentum -->
+    <div>
+      <div style="font-size:8.5pt;font-weight:700;color:#1e1b4b;margin-bottom:8px;">Weekly Momentum Rating (circle 1–10)</div>
+      <div style="display:flex;flex-direction:column;gap:3px;">
+        <div class="momentum-row"><span class="momentum-label">Week 1</span><div style="display:flex;gap:3px;flex-wrap:wrap;">
+          <div class="momentum-circle">1</div><div class="momentum-circle">2</div><div class="momentum-circle">3</div><div class="momentum-circle">4</div><div class="momentum-circle">5</div><div class="momentum-circle">6</div><div class="momentum-circle">7</div><div class="momentum-circle">8</div><div class="momentum-circle">9</div><div class="momentum-circle">10</div>
+        </div></div>
+        <div class="momentum-row"><span class="momentum-label">Week 2</span><div style="display:flex;gap:3px;flex-wrap:wrap;">
+          <div class="momentum-circle">1</div><div class="momentum-circle">2</div><div class="momentum-circle">3</div><div class="momentum-circle">4</div><div class="momentum-circle">5</div><div class="momentum-circle">6</div><div class="momentum-circle">7</div><div class="momentum-circle">8</div><div class="momentum-circle">9</div><div class="momentum-circle">10</div>
+        </div></div>
+        <div class="momentum-row"><span class="momentum-label">Week 3</span><div style="display:flex;gap:3px;flex-wrap:wrap;">
+          <div class="momentum-circle">1</div><div class="momentum-circle">2</div><div class="momentum-circle">3</div><div class="momentum-circle">4</div><div class="momentum-circle">5</div><div class="momentum-circle">6</div><div class="momentum-circle">7</div><div class="momentum-circle">8</div><div class="momentum-circle">9</div><div class="momentum-circle">10</div>
+        </div></div>
+        <div class="momentum-row"><span class="momentum-label">Week 4</span><div style="display:flex;gap:3px;flex-wrap:wrap;">
+          <div class="momentum-circle">1</div><div class="momentum-circle">2</div><div class="momentum-circle">3</div><div class="momentum-circle">4</div><div class="momentum-circle">5</div><div class="momentum-circle">6</div><div class="momentum-circle">7</div><div class="momentum-circle">8</div><div class="momentum-circle">9</div><div class="momentum-circle">10</div>
+        </div></div>
+        <div class="momentum-row"><span class="momentum-label">Week 5</span><div style="display:flex;gap:3px;flex-wrap:wrap;">
+          <div class="momentum-circle">1</div><div class="momentum-circle">2</div><div class="momentum-circle">3</div><div class="momentum-circle">4</div><div class="momentum-circle">5</div><div class="momentum-circle">6</div><div class="momentum-circle">7</div><div class="momentum-circle">8</div><div class="momentum-circle">9</div><div class="momentum-circle">10</div>
+        </div></div>
+        <div class="momentum-row"><span class="momentum-label">Week 6</span><div style="display:flex;gap:3px;flex-wrap:wrap;">
+          <div class="momentum-circle">1</div><div class="momentum-circle">2</div><div class="momentum-circle">3</div><div class="momentum-circle">4</div><div class="momentum-circle">5</div><div class="momentum-circle">6</div><div class="momentum-circle">7</div><div class="momentum-circle">8</div><div class="momentum-circle">9</div><div class="momentum-circle">10</div>
+        </div></div>
+        <div class="momentum-row"><span class="momentum-label">Week 7</span><div style="display:flex;gap:3px;flex-wrap:wrap;">
+          <div class="momentum-circle">1</div><div class="momentum-circle">2</div><div class="momentum-circle">3</div><div class="momentum-circle">4</div><div class="momentum-circle">5</div><div class="momentum-circle">6</div><div class="momentum-circle">7</div><div class="momentum-circle">8</div><div class="momentum-circle">9</div><div class="momentum-circle">10</div>
+        </div></div>
+        <div class="momentum-row"><span class="momentum-label">Week 8</span><div style="display:flex;gap:3px;flex-wrap:wrap;">
+          <div class="momentum-circle">1</div><div class="momentum-circle">2</div><div class="momentum-circle">3</div><div class="momentum-circle">4</div><div class="momentum-circle">5</div><div class="momentum-circle">6</div><div class="momentum-circle">7</div><div class="momentum-circle">8</div><div class="momentum-circle">9</div><div class="momentum-circle">10</div>
+        </div></div>
+        <div class="momentum-row"><span class="momentum-label">Week 9</span><div style="display:flex;gap:3px;flex-wrap:wrap;">
+          <div class="momentum-circle">1</div><div class="momentum-circle">2</div><div class="momentum-circle">3</div><div class="momentum-circle">4</div><div class="momentum-circle">5</div><div class="momentum-circle">6</div><div class="momentum-circle">7</div><div class="momentum-circle">8</div><div class="momentum-circle">9</div><div class="momentum-circle">10</div>
+        </div></div>
+        <div class="momentum-row"><span class="momentum-label">Week 10</span><div style="display:flex;gap:3px;flex-wrap:wrap;">
+          <div class="momentum-circle">1</div><div class="momentum-circle">2</div><div class="momentum-circle">3</div><div class="momentum-circle">4</div><div class="momentum-circle">5</div><div class="momentum-circle">6</div><div class="momentum-circle">7</div><div class="momentum-circle">8</div><div class="momentum-circle">9</div><div class="momentum-circle">10</div>
+        </div></div>
+        <div class="momentum-row"><span class="momentum-label">Week 11</span><div style="display:flex;gap:3px;flex-wrap:wrap;">
+          <div class="momentum-circle">1</div><div class="momentum-circle">2</div><div class="momentum-circle">3</div><div class="momentum-circle">4</div><div class="momentum-circle">5</div><div class="momentum-circle">6</div><div class="momentum-circle">7</div><div class="momentum-circle">8</div><div class="momentum-circle">9</div><div class="momentum-circle">10</div>
+        </div></div>
+        <div class="momentum-row"><span class="momentum-label">Week 12</span><div style="display:flex;gap:3px;flex-wrap:wrap;">
+          <div class="momentum-circle">1</div><div class="momentum-circle">2</div><div class="momentum-circle">3</div><div class="momentum-circle">4</div><div class="momentum-circle">5</div><div class="momentum-circle">6</div><div class="momentum-circle">7</div><div class="momentum-circle">8</div><div class="momentum-circle">9</div><div class="momentum-circle">10</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Habit tracker -->
+  <div style="background:#f8f8ff;border-radius:8px;padding:12px 14px;margin-bottom:10px;flex-shrink:0;">
+    <div style="font-size:8.5pt;font-weight:700;color:#1e1b4b;margin-bottom:8px;">30-Day Habit Tracker — name up to 3 habits, tick each day you complete them</div>
+    <div style="margin-bottom:8px;">
+      <div style="font-size:7.5pt;font-weight:700;color:#FF6B6B;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:4px;">Habit 1: <span style="border-bottom:1px solid #fca5a5;display:inline-block;width:140px;">&nbsp;</span></div>
+      <div class="day-grid">
+        <div class="day-cell">1</div><div class="day-cell">2</div><div class="day-cell">3</div><div class="day-cell">4</div><div class="day-cell">5</div><div class="day-cell">6</div><div class="day-cell">7</div><div class="day-cell wk">8</div><div class="day-cell">9</div><div class="day-cell">10</div>
+        <div class="day-cell wk">11</div><div class="day-cell">12</div><div class="day-cell">13</div><div class="day-cell">14</div><div class="day-cell">15</div><div class="day-cell">16</div><div class="day-cell">17</div><div class="day-cell wk">18</div><div class="day-cell">19</div><div class="day-cell">20</div>
+        <div class="day-cell wk">21</div><div class="day-cell">22</div><div class="day-cell">23</div><div class="day-cell">24</div><div class="day-cell">25</div><div class="day-cell">26</div><div class="day-cell">27</div><div class="day-cell wk">28</div><div class="day-cell">29</div><div class="day-cell">30</div>
+      </div>
+    </div>
+    <div style="margin-bottom:8px;">
+      <div style="font-size:7.5pt;font-weight:700;color:#4ECDC4;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:4px;">Habit 2: <span style="border-bottom:1px solid #99f6e4;display:inline-block;width:140px;">&nbsp;</span></div>
+      <div class="day-grid">
+        <div class="day-cell">1</div><div class="day-cell">2</div><div class="day-cell">3</div><div class="day-cell">4</div><div class="day-cell">5</div><div class="day-cell">6</div><div class="day-cell">7</div><div class="day-cell wk">8</div><div class="day-cell">9</div><div class="day-cell">10</div>
+        <div class="day-cell wk">11</div><div class="day-cell">12</div><div class="day-cell">13</div><div class="day-cell">14</div><div class="day-cell">15</div><div class="day-cell">16</div><div class="day-cell">17</div><div class="day-cell wk">18</div><div class="day-cell">19</div><div class="day-cell">20</div>
+        <div class="day-cell wk">21</div><div class="day-cell">22</div><div class="day-cell">23</div><div class="day-cell">24</div><div class="day-cell">25</div><div class="day-cell">26</div><div class="day-cell">27</div><div class="day-cell wk">28</div><div class="day-cell">29</div><div class="day-cell">30</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:7.5pt;font-weight:700;color:#A855F7;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:4px;">Habit 3: <span style="border-bottom:1px solid #e9d5ff;display:inline-block;width:140px;">&nbsp;</span></div>
+      <div class="day-grid">
+        <div class="day-cell">1</div><div class="day-cell">2</div><div class="day-cell">3</div><div class="day-cell">4</div><div class="day-cell">5</div><div class="day-cell">6</div><div class="day-cell">7</div><div class="day-cell wk">8</div><div class="day-cell">9</div><div class="day-cell">10</div>
+        <div class="day-cell wk">11</div><div class="day-cell">12</div><div class="day-cell">13</div><div class="day-cell">14</div><div class="day-cell">15</div><div class="day-cell">16</div><div class="day-cell">17</div><div class="day-cell wk">18</div><div class="day-cell">19</div><div class="day-cell">20</div>
+        <div class="day-cell wk">21</div><div class="day-cell">22</div><div class="day-cell">23</div><div class="day-cell">24</div><div class="day-cell">25</div><div class="day-cell">26</div><div class="day-cell">27</div><div class="day-cell wk">28</div><div class="day-cell">29</div><div class="day-cell">30</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prompt" style="color:#1e1b4b;flex-shrink:0;"><div class="prompt-dot" style="background:#6366f1;"></div>Overall Reflection — patterns, what I'm most proud of, what needs attention<div class="prompt-line" style="background:#1e1b4b;"></div></div>
+  <div class="ruled-area" style="flex:1;"></div>
+
+  <!-- Closing quote -->
+  <div class="quote-block" style="margin-top:12px;flex-shrink:0;">
+    <p>Do not think that what is hard for you to master is humanly impossible; but if a thing is humanly possible, consider it to be within your reach.</p>
+    <div class="attr">— Marcus Aurelius, Meditations</div>
+  </div>
+
+  <div class="pg-footer"><span>Section 15 — Progress Tracker</span><span>™ LeadershipWithMG — All Rights Reserved</span></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     WHO AM I — insert after cover
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap" style="order:-8;">
+  <div class="banner" style="background:linear-gradient(135deg,#581c87,#7c3aed);">
+    <div class="banner-blob" style="width:180px;height:180px;background:#c084fc;top:-60px;right:-40px;"></div>
+    <div class="banner-num">02</div>
+    <h1>Who Am I</h1>
+    <p class="sub">Before going deeper, start with you — right now, as you are. Write the first things that come to mind. Don't edit yourself.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px;flex:1;">
+    <div style="border-left:4px solid #9333ea;padding-left:12px;"><div style="font-size:9pt;font-weight:700;color:#7c3aed;margin-bottom:5px;">I am someone who…</div><div class="ruled-area" style="min-height:86px;"></div></div>
+    <div style="border-left:4px solid #a855f7;padding-left:12px;"><div style="font-size:9pt;font-weight:700;color:#7c3aed;margin-bottom:5px;">People who know me well would describe me as…</div><div class="ruled-area" style="min-height:70px;"></div></div>
+    <div style="border-left:4px solid #c084fc;padding-left:12px;"><div style="font-size:9pt;font-weight:700;color:#7c3aed;margin-bottom:5px;">I show up best when…</div><div class="ruled-area" style="min-height:60px;"></div></div>
+    <div style="border-left:4px solid #e879f9;padding-left:12px;"><div style="font-size:9pt;font-weight:700;color:#9333ea;margin-bottom:5px;">I struggle most when…</div><div class="ruled-area" style="min-height:60px;"></div></div>
+    <div style="background:linear-gradient(135deg,#581c87,#7c3aed);border-radius:8px;padding:12px 14px;flex:1;"><div style="font-size:9pt;font-weight:700;color:rgba(255,255,255,0.85);margin-bottom:6px;">The version of myself I most want to grow into is…</div><div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:24px;margin-bottom:4px;"></div><div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:24px;margin-bottom:4px;"></div><div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:24px;"></div></div>
+  </div>
+  <div class="pg-footer"><span>Section 02 — Who Am I</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENERGY AUDIT
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(135deg,#d97706,#f59e0b);">
+    <div class="banner-blob" style="width:180px;height:180px;background:#fbbf24;top:-60px;right:-40px;"></div>
+    <div class="banner-num">05</div>
+    <h1>Energy Audit</h1>
+    <p class="sub">Your energy is your most important resource. This reveals what fills your tank and what drains it. Protect what gives you energy. Redesign what takes it.</p>
+  </div>
+  <div class="col-2" style="gap:10px;margin-bottom:10px;flex-shrink:0;">
+    <div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-radius:8px;padding:12px 14px;border-top:3px solid #10b981;">
+      <div style="font-size:8.5pt;font-weight:700;color:#065f46;margin-bottom:6px;">⬆️ Energy Givers</div>
+      <p style="font-size:8pt;color:#555;margin-bottom:8px;">People, activities, environments and habits that fill you up</p>
+      <div class="ruled-area" style="min-height:90px;"></div>
+    </div>
+    <div style="background:linear-gradient(135deg,#fff5f5,#ffe4e4);border-radius:8px;padding:12px 14px;border-top:3px solid #dc2626;">
+      <div style="font-size:8.5pt;font-weight:700;color:#dc2626;margin-bottom:6px;">⬇️ Energy Drains</div>
+      <p style="font-size:8pt;color:#555;margin-bottom:8px;">People, activities, environments and habits that deplete you</p>
+      <div class="ruled-area" style="min-height:90px;"></div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px;flex:1;">
+    <div style="border-left:4px solid #f59e0b;padding-left:12px;"><div style="font-size:9pt;font-weight:700;color:#d97706;margin-bottom:5px;">When do I feel most like myself?</div><div class="ruled-area" style="min-height:60px;"></div></div>
+    <div style="border-left:4px solid #fbbf24;padding-left:12px;"><div style="font-size:9pt;font-weight:700;color:#d97706;margin-bottom:5px;">What one thing am I tolerating that is costing me the most energy?</div><div class="ruled-area" style="min-height:60px;"></div></div>
+    <div style="background:linear-gradient(135deg,#d97706,#f59e0b);border-radius:8px;padding:12px 14px;flex:1;"><div style="font-size:9pt;font-weight:700;color:rgba(255,255,255,0.85);margin-bottom:6px;">Based on this audit, I will protect or change…</div><div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:24px;margin-bottom:4px;"></div><div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:24px;margin-bottom:4px;"></div><div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:24px;"></div></div>
+  </div>
+  <div class="pg-footer"><span>Section 05 — Energy Audit</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     LETTER TO PAST SELF
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(135deg,#9333ea,#7c3aed);">
+    <div class="banner-blob" style="width:180px;height:180px;background:#e879f9;top:-60px;left:-40px;"></div>
+    <div class="banner-num">12</div>
+    <h1>Letter to My Past Self</h1>
+    <p class="sub">Writing to who you were is how people process regret, forgive themselves, and recognise how far they've already come. Write with the compassion you would show a dear friend.</p>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;flex-shrink:0;">
+    <div><div style="font-size:8pt;font-weight:700;color:#9333ea;letter-spacing:0.08em;text-transform:uppercase;">To: Past Me</div><div style="font-size:8.5pt;color:#888;margin-top:4px;">Time period: <span style="border-bottom:1px solid #ccc;display:inline-block;width:110px;">&nbsp;</span></div></div>
+    <div style="font-size:22px;">📜</div>
+  </div>
+  <div style="font-size:9.5pt;color:#555;font-style:italic;margin-bottom:10px;flex-shrink:0;">Dear younger me,</div>
+  <div class="ruled-area" style="flex:1;"></div>
+  <div style="font-size:9.5pt;color:#555;font-style:italic;margin-top:10px;flex-shrink:0;">With love, Present Me 💜</div>
+  <div class="pg-footer"><span>Section 12 — Letter to My Past Self (page 1 of 2)</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+<div class="page-wrap">
+  <div style="font-family:'Playfair Display',serif;font-size:14pt;font-weight:700;color:#9333ea;margin-bottom:10px;flex-shrink:0;">12 &nbsp;Letter to My Past Self (continued)</div>
+  <div class="ruled-area" style="min-height:160px;margin-bottom:12px;"></div>
+  <div style="background:linear-gradient(135deg,#9333ea,#7c3aed);border-radius:8px;padding:14px 16px;flex-shrink:0;">
+    <div style="font-size:8.5pt;font-weight:700;color:rgba(255,255,255,0.85);margin-bottom:8px;">What did writing this reveal? What did you forgive? What are you now proud of?</div>
+    <div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:24px;margin-bottom:4px;"></div>
+    <div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:24px;margin-bottom:4px;"></div>
+    <div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:24px;"></div>
+  </div>
+  <div class="ruled-area" style="flex:1;margin-top:12px;"></div>
+  <div class="pg-footer"><span>Section 12 — Letter to My Past Self (page 2 of 2)</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MISSION STATEMENT
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(135deg,#0f4c75,#1b6ca8);">
+    <div class="banner-blob" style="width:180px;height:180px;background:#38bdf8;top:-60px;right:-40px;"></div>
+    <div class="banner-num">15</div>
+    <h1>My Personal Mission Statement</h1>
+    <p class="sub">Your values + strengths + purpose + vision, synthesised into one powerful sentence. Your north star — the thing you put on the wall and return to when decisions get hard.</p>
+  </div>
+  <div style="font-size:8.5pt;font-weight:700;color:#0f4c75;margin-bottom:10px;flex-shrink:0;">Build Your Mission Statement — use your answers from earlier sections to fill in each piece</div>
+  <div style="display:flex;flex-direction:column;gap:10px;flex-shrink:0;">
+    <div style="display:flex;gap:10px;align-items:flex-start;"><div style="background:#0f4c75;color:white;border-radius:7px;padding:5px 12px;font-size:9pt;font-weight:700;letter-spacing:0.04em;white-space:nowrap;margin-top:2px;">I am</div><div style="flex:1;"><div class="writing-line-narrow"></div><div class="writing-line-narrow"></div></div></div>
+    <div style="display:flex;gap:10px;align-items:flex-start;"><div style="background:#1b6ca8;color:white;border-radius:7px;padding:5px 12px;font-size:9pt;font-weight:700;letter-spacing:0.04em;white-space:nowrap;margin-top:2px;">who</div><div style="flex:1;"><div class="writing-line-narrow"></div><div class="writing-line-narrow"></div></div></div>
+    <div style="display:flex;gap:10px;align-items:flex-start;"><div style="background:#0369a1;color:white;border-radius:7px;padding:5px 12px;font-size:9pt;font-weight:700;letter-spacing:0.04em;white-space:nowrap;margin-top:2px;">so that</div><div style="flex:1;"><div class="writing-line-narrow"></div><div class="writing-line-narrow"></div></div></div>
+    <div style="display:flex;gap:10px;align-items:flex-start;"><div style="background:#0ea5e9;color:white;border-radius:7px;padding:5px 12px;font-size:9pt;font-weight:700;letter-spacing:0.04em;white-space:nowrap;margin-top:2px;">guided by</div><div style="flex:1;"><div class="writing-line-narrow"></div></div></div>
+  </div>
+  <div style="background:linear-gradient(135deg,#0f4c75,#1b6ca8);border-radius:10px;padding:16px 18px;margin-top:14px;flex-shrink:0;">
+    <div style="font-size:8.5pt;font-weight:700;color:rgba(255,255,255,0.8);margin-bottom:10px;">My Final Mission Statement — refine it here until every word feels right. Read it aloud.</div>
+    <div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:28px;margin-bottom:6px;"></div>
+    <div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:28px;margin-bottom:6px;"></div>
+    <div style="border-bottom:1.5px solid rgba(255,255,255,0.4);height:28px;"></div>
+  </div>
+  <div class="ruled-area" style="flex:1;margin-top:12px;"></div>
+  <div class="pg-footer"><span>Section 15 — My Personal Mission Statement</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     GRATITUDE LOG
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(135deg,#c2410c,#ea580c);">
+    <div class="banner-blob" style="width:180px;height:180px;background:#fb923c;top:-60px;right:-40px;"></div>
+    <div class="banner-num">17</div>
+    <h1>Gratitude Log 🙏</h1>
+    <p class="sub">A daily or weekly gratitude practice is one of the most evidence-backed tools for wellbeing. Be specific — not just "my family" but what they did that moved you today.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px;flex:1;">
+    <div style="background:#fff7ed;border-radius:8px;padding:12px 14px;border-left:4px solid #f59e0b;flex:1;">
+      <div style="font-size:8pt;font-weight:700;color:#d97706;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;">Entry 1 &nbsp;·&nbsp; Date: <span style="border-bottom:1px solid #fde68a;display:inline-block;width:80px;">&nbsp;</span></div>
+      <div style="font-size:7.5pt;color:#888;margin-bottom:3px;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;">I am grateful for…</div>
+      <div class="writing-line-narrow"></div><div class="writing-line-narrow"></div><div class="writing-line-narrow" style="margin-bottom:6px;"></div>
+      <div style="font-size:7.5pt;color:#888;margin-bottom:3px;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;">One thing that went well…</div>
+      <div class="ruled-area" style="min-height:36px;"></div>
+    </div>
+    <div style="background:#fff7ed;border-radius:8px;padding:12px 14px;border-left:4px solid #f59e0b;flex:1;">
+      <div style="font-size:8pt;font-weight:700;color:#d97706;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;">Entry 2 &nbsp;·&nbsp; Date: <span style="border-bottom:1px solid #fde68a;display:inline-block;width:80px;">&nbsp;</span></div>
+      <div style="font-size:7.5pt;color:#888;margin-bottom:3px;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;">I am grateful for…</div>
+      <div class="writing-line-narrow"></div><div class="writing-line-narrow"></div><div class="writing-line-narrow" style="margin-bottom:6px;"></div>
+      <div style="font-size:7.5pt;color:#888;margin-bottom:3px;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;">One thing that went well…</div>
+      <div class="ruled-area" style="min-height:36px;"></div>
+    </div>
+    <div style="background:#fff7ed;border-radius:8px;padding:12px 14px;border-left:4px solid #f59e0b;flex:1;">
+      <div style="font-size:8pt;font-weight:700;color:#d97706;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;">Entry 3 &nbsp;·&nbsp; Date: <span style="border-bottom:1px solid #fde68a;display:inline-block;width:80px;">&nbsp;</span></div>
+      <div style="font-size:7.5pt;color:#888;margin-bottom:3px;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;">I am grateful for…</div>
+      <div class="writing-line-narrow"></div><div class="writing-line-narrow"></div><div class="writing-line-narrow" style="margin-bottom:6px;"></div>
+      <div style="font-size:7.5pt;color:#888;margin-bottom:3px;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;">One thing that went well…</div>
+      <div class="ruled-area" style="min-height:36px;"></div>
+    </div>
+  </div>
+  <div class="pg-footer"><span>Section 17 — Gratitude Log</span><span>™ LeadershipWithMG</span></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SUMMARY DASHBOARD
+═══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <div class="banner" style="background:linear-gradient(150deg,#1e1b4b,#312e81,#1e3a5f);">
+    <div class="banner-blob" style="width:200px;height:200px;background:#6366f1;top:-70px;left:-60px;"></div>
+    <div class="banner-blob" style="width:150px;height:150px;background:#f59e0b;bottom:-50px;right:-40px;"></div>
+    <h1 style="font-size:20pt;">My Summary Dashboard ✦</h1>
+    <p class="sub">Everything you've discovered, in one place. Screenshot it, print it separately, or carry it with you.</p>
+  </div>
+
+  <div class="col-2" style="gap:10px;margin-bottom:10px;flex-shrink:0;">
+    <div style="background:white;border-radius:10px;padding:12px 14px;border:1.5px solid #e8e8f0;">
+      <div style="font-size:8pt;font-weight:700;color:#4338ca;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:6px;">💎 My Top 5 Values</div>
+      <div class="writing-line-narrow"></div><div class="writing-line-narrow"></div><div class="writing-line-narrow"></div><div class="writing-line-narrow"></div><div class="writing-line-narrow"></div>
+    </div>
+    <div style="background:white;border-radius:10px;padding:12px 14px;border:1.5px solid #e8e8f0;">
+      <div style="font-size:8pt;font-weight:700;color:#065f46;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:6px;">💪 My Strengths Summary</div>
+      <div class="writing-line-narrow"></div><div class="writing-line-narrow"></div><div class="writing-line-narrow"></div><div class="writing-line-narrow"></div><div class="writing-line-narrow"></div>
+    </div>
+  </div>
+
+  <div style="background:white;border-radius:10px;padding:14px;border:1.5px solid #e8e8f0;margin-bottom:10px;flex-shrink:0;">
+    <div style="font-size:8pt;font-weight:700;color:#0f4c75;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:6px;">🎖️ My Mission Statement</div>
+    <div style="background:#f0f9ff;border-radius:8px;padding:12px 14px;border-left:4px solid #0ea5e9;">
+      <div class="writing-line-wide"></div><div class="writing-line-wide"></div><div class="writing-line-wide"></div>
+    </div>
+  </div>
+
+  <div class="col-2" style="gap:10px;margin-bottom:10px;flex-shrink:0;">
+    <div style="background:white;border-radius:10px;padding:12px 14px;border:1.5px solid #e8e8f0;">
+      <div style="font-size:8pt;font-weight:700;color:#0369a1;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:6px;">🌀 My Deep Why</div>
+      <div class="writing-line-narrow"></div><div class="writing-line-narrow"></div><div class="writing-line-narrow"></div>
+    </div>
+    <div style="background:white;border-radius:10px;padding:12px 14px;border:1.5px solid #e8e8f0;">
+      <div style="font-size:8pt;font-weight:700;color:#dc2626;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:6px;">🔦 My Compass (Fear Audit)</div>
+      <div class="writing-line-narrow"></div><div class="writing-line-narrow"></div><div class="writing-line-narrow"></div>
+    </div>
+  </div>
+
+  <div style="background:white;border-radius:10px;padding:14px;border:1.5px solid #e8e8f0;margin-bottom:10px;flex-shrink:0;">
+    <div style="font-size:8pt;font-weight:700;color:#d97706;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:8px;">🤝 My Three Commitments</div>
+    <div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;"><div style="width:18px;height:18px;background:#FF6B6B;border-radius:50%;color:white;font-size:9pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div><div style="flex:1;border-bottom:1.5px solid #fca5a5;height:20px;"></div></div>
+    <div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;"><div style="width:18px;height:18px;background:#4ECDC4;border-radius:50%;color:white;font-size:9pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div><div style="flex:1;border-bottom:1.5px solid #99f6e4;height:20px;"></div></div>
+    <div style="display:flex;gap:8px;align-items:flex-start;"><div style="width:18px;height:18px;background:#A855F7;border-radius:50%;color:white;font-size:9pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div><div style="flex:1;border-bottom:1.5px solid #e9d5ff;height:20px;"></div></div>
+  </div>
+
+  <div style="background:white;border-radius:10px;padding:14px;border:1.5px solid #e8e8f0;margin-bottom:10px;flex-shrink:0;">
+    <div style="font-size:8pt;font-weight:700;color:#065f46;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:8px;">🏆 My Top 3 Goals (90 days)</div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:5px;"><div style="width:20px;height:20px;background:#0ea5e9;border-radius:5px;color:white;font-size:9pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div><div style="flex:1;border-bottom:1.5px solid #bae6fd;height:20px;"></div></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:5px;"><div style="width:20px;height:20px;background:#38bdf8;border-radius:5px;color:white;font-size:9pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div><div style="flex:1;border-bottom:1.5px solid #bae6fd;height:20px;"></div></div>
+    <div style="display:flex;gap:8px;align-items:center;"><div style="width:20px;height:20px;background:#7dd3fc;border-radius:5px;color:white;font-size:9pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div><div style="flex:1;border-bottom:1.5px solid #bae6fd;height:20px;"></div></div>
+  </div>
+
+  <div style="background:white;border-radius:10px;padding:12px 14px;border:1.5px solid #e8e8f0;margin-bottom:10px;flex-shrink:0;">
+    <div style="font-size:8pt;font-weight:700;color:#7c3aed;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:6px;">🔮 My Vision (1–3 years)</div>
+    <div class="writing-line-narrow"></div><div class="writing-line-narrow"></div><div class="writing-line-narrow"></div>
+  </div>
+
+  <!-- Closing quote -->
+  <div class="quote-block" style="flex-shrink:0;">
+    <p>Do not think that what is hard for you to master is humanly impossible; but if a thing is humanly possible, consider it to be within your reach.</p>
+    <div class="attr">— Marcus Aurelius, Meditations</div>
+  </div>
+
+  <div class="pg-footer" style="margin-top:8px;"><span>Summary Dashboard ✦</span><span>™ LeadershipWithMG — All Rights Reserved</span></div>
+</div>
+
+</body>
+</html>
